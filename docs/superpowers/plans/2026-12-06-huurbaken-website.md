@@ -311,7 +311,7 @@ BRAND.md, README.md
   - `llms.txt` in llmstxt.org format: H1, a blockquote summary (what Huurbaken does, the fictional/test-data notice), then `## Nederlands` and `## English` sections listing the pages with one-line descriptions, and `## Brand` linking `/en/brand`.
   - OG images: 1200×630 PNGs (logo, headline per locale, `polder` background), made from an SVG with resvg. If short on time, use one shared image (spec §11c).
 - [ ] **Step 3: Run** `npx playwright test`. Expected: all PASS.
-- [ ] **Step 4: Write `README.md`.** It covers:
+- [ ] **Step 4: Write a professional `README.md`.** This is the last piece of work, done after everything else is final, because reviewers read it first. The look: a header with the logo, a one-line pitch, badges (live site, deploy status, Lighthouse scores) and a hero screenshot; then a table of contents, scannable tables, a small architecture diagram (Mermaid), and phone, tablet and desktop screenshots. Nothing in it is unverified: every number in it was measured. It covers:
   - the live link and repo link
   - **Brand**: links to the logo SVGs and favicon, the colour table with final hex codes, the font names, and a link to `/en/brand`
   - stack and architecture (a small diagram)
