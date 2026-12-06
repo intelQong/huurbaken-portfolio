@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileCtaBar from '../components/MobileCtaBar.astro';
+import { alternate, type Locale, type RouteKey } from '../i18n/routes';
+import { t } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey | null;
+  title: string;
+  description: string;
+  ogImage?: string;
+  noindex?: boolean;
+  ctaBar?: boolean;
+}
+const { locale, routeKey, title, description, ogImage = `/og/${locale}.png`, noindex = false, ctaBar = true } = Astro.props;
+const site = Astro.site!;
+const alt = routeKey ? alternate(Astro.url.pathname) : null;
+const canonical = new URL(alt ? alt[locale] : Astro.url.pathname, site).href;
+const fullTitle = routeKey === 'home' ? title : `${title} · Huurbaken`;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {alt && (
+      <>
+        <link rel="alternate" hreflang="nl" href={new URL(alt.nl, site).href} />
+        <link rel="alternate" hreflang="en" href={new URL(alt.en, site).href} />
+        <link rel="alternate" hreflang="x-default" href={new URL(alt.nl, site).href} />
+      </>
+    )}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Huurbaken" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, site).href} />
+    <meta property="og:locale" content={locale === 'nl' ? 'nl_NL' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1F3D36" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a href="#main" class="sr-only z-50 rounded-lg bg-polder px-4 py-3 text-papier focus:not-sr-only focus:fixed focus:top-3 focus:left-3">{t(locale).skip}</a>
+    <Header locale={locale} routeKey={routeKey} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    {ctaBar && <MobileCtaBar locale={locale} />}
+    <script>
+      // Language switch: keep the query string, remember the choice.
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]')) {
+        if (location.search) a.href = a.pathname + location.search;
+        a.addEventListener('click', () => {
+          document.cookie = `hb_lang=${a.dataset.langSwitch}; path=/; max-age=31536000; samesite=lax`;
+        });
+      }
+      // Reveal on scroll.
+      const els = document.querySelectorAll('[data-reveal]');
+      if (els.length) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        }, { rootMargin: '0px 0px -8% 0px' });
+        els.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

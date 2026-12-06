@@ -1,0 +1,59 @@
+---
+import Logo from './Logo.astro';
+import LangSwitch from './LangSwitch.astro';
+import { path, type Locale, type RouteKey } from '../i18n/routes';
+import { t } from '../i18n/ui';
+interface Props { locale: Locale; routeKey: RouteKey | null; items: { key: string; href: string; label: string }[] }
+const { locale, items, routeKey } = Astro.props;
+const s = t(locale);
+---
+<button
+  type="button"
+  data-menu-open
+  aria-haspopup="dialog"
+  aria-controls="mobile-menu"
+  class="inline-flex size-11 items-center justify-center rounded-lg text-polder ring-1 ring-polder/25 lg:hidden"
+>
+  <span class="sr-only">{s.menu}</span>
+  <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+</button>
+<dialog
+  id="mobile-menu"
+  aria-label={s.mainNav}
+  class="m-0 h-dvh max-h-none w-full max-w-none bg-polder p-0 text-papier backdrop:bg-inkt/50 open:flex open:flex-col"
+>
+  <div class="container-hb flex h-[4.5rem] shrink-0 items-center justify-between">
+    <Logo tone="light" />
+    <button type="button" data-menu-close class="inline-flex size-11 items-center justify-center rounded-lg ring-1 ring-papier/30">
+      <span class="sr-only">{s.closeMenu}</span>
+      <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="container-hb flex flex-1 flex-col justify-between gap-10 overflow-y-auto pt-6 pb-[max(2rem,env(safe-area-inset-bottom))]">
+    <ul class="flex flex-col">
+      {items.map((i) => (
+        <li class="border-b border-papier/15">
+          <a href={i.href} aria-current={routeKey === i.key ? 'page' : undefined} class="flex min-h-16 items-center justify-between font-display text-3xl font-semibold text-papier aria-[current=page]:text-baksteen-300">
+            {i.label}
+            <svg class="size-5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="flex flex-col gap-4">
+      <a href={path('sell', locale)} class="btn btn-primary w-full text-lg">{s.cta}</a>
+      <div class="flex items-center justify-between text-papier/80">
+        <a href={`tel:${s.phone.replace(/\s/g, '')}`} class="min-h-11 py-2">{s.phone}</a>
+        <LangSwitch locale={locale} class="text-papier" />
+      </div>
+    </div>
+  </nav>
+</dialog>
+<script>
+  const dialog = document.getElementById('mobile-menu') as HTMLDialogElement | null;
+  const opener = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  opener?.addEventListener('click', () => dialog?.showModal());
+  dialog?.querySelector('[data-menu-close]')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('close', () => opener?.focus());
+  matchMedia('(min-width: 64rem)').addEventListener('change', (e) => e.matches && dialog?.close());
+</script>

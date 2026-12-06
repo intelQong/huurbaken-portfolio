@@ -1,0 +1,36 @@
+---
+import Logo from './Logo.astro';
+import LangSwitch from './LangSwitch.astro';
+import MobileMenu from './MobileMenu.astro';
+import { path, type Locale, type RouteKey } from '../i18n/routes';
+import { t } from '../i18n/ui';
+interface Props { locale: Locale; routeKey: RouteKey | null }
+const { locale, routeKey } = Astro.props;
+const s = t(locale);
+const items = (['how', 'buy', 'about', 'faq', 'contact'] as const).map((k) => ({ key: k, href: path(k, locale), label: s.nav[k] }));
+---
+<header class="sticky top-0 z-40 border-b border-zand/70 bg-papier/90 backdrop-blur-md supports-[backdrop-filter]:bg-papier/75">
+  <div class="container-hb flex h-[4.5rem] items-center justify-between gap-4">
+    <a href={path('home', locale)} class="-ml-1 rounded-lg p-1" aria-label={`Huurbaken – ${locale === 'nl' ? 'home' : 'home'}`}>
+      <Logo />
+    </a>
+    <nav aria-label={s.mainNav} class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {items.map((i) => (
+          <li>
+            <a
+              href={i.href}
+              aria-current={routeKey === i.key ? 'page' : undefined}
+              class="relative inline-flex min-h-11 items-center rounded-lg px-3.5 font-medium text-inkt/80 hover:text-polder aria-[current=page]:text-polder aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3.5 aria-[current=page]:after:bottom-1.5 aria-[current=page]:after:h-0.5 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-baksteen"
+            >{i.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      <LangSwitch locale={locale} class="text-polder" />
+      <a href={path('sell', locale)} class="btn btn-primary hidden sm:inline-flex">{s.cta}</a>
+      <MobileMenu locale={locale} items={items} routeKey={routeKey} />
+    </div>
+  </div>
+</header>

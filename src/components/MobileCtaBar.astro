@@ -1,0 +1,31 @@
+---
+import { path, type Locale } from '../i18n/routes';
+import { t } from '../i18n/ui';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<div
+  data-cta-bar
+  class="fixed inset-x-0 bottom-0 z-30 translate-y-full border-t border-zand bg-papier/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur transition-transform duration-300 data-[show=true]:translate-y-0 md:hidden"
+>
+  <a href={path('sell', locale)} class="btn btn-primary w-full" tabindex="-1" data-cta-bar-link>{t(locale).cta}</a>
+</div>
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-cta-bar]');
+  const link = bar?.querySelector<HTMLAnchorElement>('[data-cta-bar-link]');
+  const hero = document.querySelector('[data-hero]');
+  const hideOn = document.querySelector('[data-hide-cta-bar]');
+  if (bar && link) {
+    let pastHero = !hero;
+    let atForm = false;
+    const sync = () => {
+      const show = pastHero && !atForm;
+      bar.dataset.show = String(show);
+      link.tabIndex = show ? 0 : -1;
+      bar.toggleAttribute('inert', !show);
+    };
+    if (hero) new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; sync(); }).observe(hero);
+    if (hideOn) new IntersectionObserver(([e]) => { atForm = e.isIntersecting; sync(); }).observe(hideOn);
+    sync();
+  }
+</script>

@@ -1,0 +1,48 @@
+---
+import Logo from './Logo.astro';
+import { path, type Locale } from '../i18n/routes';
+import { t } from '../i18n/ui';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = t(locale);
+const year = new Date().getFullYear();
+const company = (['about', 'buy', 'how'] as const).map((k) => ({ href: path(k, locale), label: s.nav[k] }));
+const help = [
+  { href: path('faq', locale), label: s.nav.faq },
+  { href: path('contact', locale), label: s.nav.contact },
+  { href: path('privacy', locale), label: s.footer.privacy },
+  { href: path('brand', locale), label: s.footer.brand },
+];
+---
+<footer class="bg-polder-900 text-papier/80">
+  <div class="container-hb grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+    <div class="flex max-w-sm flex-col gap-5">
+      <Logo tone="light" />
+      <p>{s.footer.tagline}</p>
+      <a href={path('sell', locale)} class="btn btn-primary self-start">{s.cta}</a>
+    </div>
+    <nav aria-label={s.footer.company}>
+      <h2 class="mb-4 font-sans text-sm font-semibold uppercase tracking-[0.14em] text-papier/60">{s.footer.company}</h2>
+      <ul class="flex flex-col">{company.map((l) => <li><a href={l.href} class="inline-flex min-h-11 items-center hover:text-white">{l.label}</a></li>)}</ul>
+    </nav>
+    <nav aria-label={s.footer.help}>
+      <h2 class="mb-4 font-sans text-sm font-semibold uppercase tracking-[0.14em] text-papier/60">{s.footer.help}</h2>
+      <ul class="flex flex-col">{help.map((l) => <li><a href={l.href} class="inline-flex min-h-11 items-center hover:text-white">{l.label}</a></li>)}</ul>
+    </nav>
+    <div>
+      <h2 class="mb-4 font-sans text-sm font-semibold uppercase tracking-[0.14em] text-papier/60">{s.footer.contactHeading}</h2>
+      <address class="flex flex-col gap-1 not-italic">
+        {s.address.map((line) => <span>{line}</span>)}
+        <a href={`tel:${s.phone.replace(/\s/g, '')}`} class="inline-flex min-h-11 items-center hover:text-white">{s.phone}</a>
+        <a href={`mailto:${s.email}`} class="inline-flex min-h-11 items-center hover:text-white">{s.email}</a>
+        <span class="text-papier/60">{s.hours}</span>
+      </address>
+    </div>
+  </div>
+  <div class="border-t border-papier/10">
+    <div class="container-hb flex flex-col gap-3 py-6 text-sm text-papier/60 md:flex-row md:items-center md:justify-between">
+      <p data-fictional-note class="max-w-3xl">{s.footer.fictional}</p>
+      <p class="shrink-0">© {year} Huurbaken. {s.footer.rights}</p>
+    </div>
+  </div>
+</footer>
