@@ -1,0 +1,161 @@
+---
+import Base from '../../layouts/Base.astro';
+import { brand, COLORS, LOGO_FILES } from '../../i18n/pages/brand';
+import type { Locale } from '../../i18n/routes';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = brand[locale];
+const MARK = 'M16 8 L28 16 V29 H19 V23 H13 V29 H4 V16 Z M13 14 H19 V19.5 H13 Z';
+const darkText = (hex: string) => ['#E7DCC8', '#F3F4EF'].includes(hex);
+const scale = [
+  { name: 'Display', size: '64 / 1.05', cls: 'font-display text-[3rem] sm:text-[4rem] leading-[1.05] font-semibold' },
+  { name: 'H2', size: '48 / 1.08', cls: 'font-display text-[2.25rem] sm:text-[3rem] leading-[1.08] font-semibold' },
+  { name: 'H3', size: '24 / 1.2', cls: 'font-display text-2xl font-semibold' },
+  { name: 'Body L', size: '20 / 1.6', cls: 'text-xl' },
+  { name: 'Body', size: '17 / 1.6', cls: 'text-[1.0625rem]' },
+  { name: 'Small', size: '14 / 1.5', cls: 'text-sm' },
+];
+// Six rendered "don't" examples, each a transform of the real mark.
+const donts = [
+  { style: '', body: '#6B4FA0', beacon: '#2BA84A' },
+  { style: 'transform: scaleX(1.6)', body: '#1F3D36', beacon: '#C2562F' },
+  { style: 'filter: drop-shadow(3px 4px 3px rgb(0 0 0 / .55))', body: '#1F3D36', beacon: '#C2562F' },
+  { style: '', body: '#1F3D36', beacon: '#C2562F', busy: true },
+  { style: 'transform: rotate(-18deg)', body: '#1F3D36', beacon: '#C2562F' },
+  { style: '', body: 'none', beacon: 'none', outline: true },
+];
+---
+<Base locale={locale} routeKey="brand" title={s.title} description={s.description}>
+  <section class="section-hb pb-12">
+    <div class="container-hb flex flex-col gap-6">
+      <h1 class="text-[length:var(--text-display)]">{s.h1}</h1>
+      <p class="max-w-[62ch] text-xl text-inkt/80">{s.intro}</p>
+    </div>
+  </section>
+
+  <section class="pb-20">
+    <div class="container-hb flex flex-col gap-8">
+      <div class="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+        <h2 class="text-[length:var(--text-h2)]">{s.logo.h2}</h2>
+        <p class="max-w-[60ch] text-lg text-inkt/80">{s.logo.concept}</p>
+      </div>
+      <h3 class="sr-only">{s.logo.variants}</h3>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {LOGO_FILES.map((l) => (
+          <li class="flex flex-col overflow-hidden rounded-2xl ring-1 ring-zand">
+            <div class:list={['flex h-44 items-center justify-center p-8', l.bg === 'dark' ? 'bg-polder' : 'bg-white']}>
+              <img src={`/brand/${l.file}`} alt={s.logo.names[l.file]} class="max-h-full max-w-[85%]" loading="lazy" />
+            </div>
+            <div class="flex items-center justify-between gap-3 bg-white px-5 py-3">
+              <span class="font-medium">{s.logo.names[l.file]}</span>
+              <a href={`/brand/${l.file}`} download class="inline-flex min-h-11 items-center text-sm font-semibold text-polder underline underline-offset-2" data-brand-download>{s.logo.download}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="text-mist">{s.logo.favicons}</p>
+    </div>
+  </section>
+
+  <section class="section-hb bg-zand-50">
+    <div class="container-hb grid gap-10 lg:grid-cols-2">
+      <div class="flex flex-col gap-5">
+        <h2 class="text-[length:var(--text-h2)]">{s.space.h2}</h2>
+        <p class="text-lg">{s.space.clear}</p>
+        <p class="text-lg">{s.space.min}</p>
+      </div>
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center justify-center rounded-2xl bg-white p-8">
+          <div class="relative p-[22px] outline-2 outline-dashed outline-baksteen/70 [background:repeating-linear-gradient(45deg,#fbeee7_0_6px,#fff_6px_12px)]">
+            <img src="/brand/huurbaken-logo.svg" alt="" class="block h-14 bg-white" />
+          </div>
+        </div>
+        <div class="flex items-end justify-center gap-10 rounded-2xl bg-white p-8">
+          <figure class="flex flex-col items-center gap-2"><img src="/brand/huurbaken-logo.svg" alt="" style="width:120px" /><figcaption class="text-sm text-mist">120 px</figcaption></figure>
+          <figure class="flex flex-col items-center gap-2"><img src="/brand/huurbaken-icon.svg" alt="" style="width:16px" /><figcaption class="text-sm text-mist">16 px</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-hb">
+    <div class="container-hb flex flex-col gap-8">
+      <h2 class="text-[length:var(--text-h2)]">{s.donts.h2}</h2>
+      <ul class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+        {donts.map((d, i) => (
+          <li class="flex flex-col gap-3">
+            <div class:list={['relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl ring-1 ring-zand', d.busy ? 'bg-[conic-gradient(from_45deg,#c2562f,#e7dcc8,#2c5449,#f2c27a,#c2562f)]' : 'bg-white']}>
+              <svg viewBox="0 0 32 32" class="size-20" style={d.style} aria-hidden="true">
+                <path d={MARK} fill-rule="evenodd" fill={d.body} stroke={d.outline ? '#1F3D36' : 'none'} stroke-width={d.outline ? 1 : 0} />
+                <circle cx="16" cy="4" r="2.4" fill={d.beacon} stroke={d.outline ? '#C2562F' : 'none'} stroke-width={d.outline ? 1 : 0} />
+              </svg>
+              <svg viewBox="0 0 24 24" class="absolute top-2 right-2 size-6 text-baksteen-600" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </div>
+            <p class="text-sm font-medium">{s.donts.items[i]}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-hb bg-polder text-papier">
+    <div class="container-hb flex flex-col gap-8">
+      <div class="flex flex-col gap-3">
+        <h2 class="text-[length:var(--text-h2)] text-papier">{s.color.h2}</h2>
+        <p class="max-w-[60ch] text-lg text-papier/80">{s.color.intro}</p>
+      </div>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {COLORS.map((c) => (
+          <li class="overflow-hidden rounded-2xl bg-white text-inkt ring-1 ring-papier/25" data-swatch={c.hex}>
+            <div class:list={['flex h-28 items-end p-4 font-display text-xl font-semibold', darkText(c.hex) ? 'text-inkt' : 'text-white']} style={`background:${c.hex}`}>{c.token}</div>
+            <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 p-4 text-sm">
+              <dt class="text-mist">HEX</dt><dd class="font-semibold">{c.hex}</dd>
+              <dt class="text-mist">RGB</dt><dd>{c.rgb}</dd>
+              <dd class="col-span-2 mt-2 text-mist">{c.role[locale]}</dd>
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-hb">
+    <div class="container-hb flex flex-col gap-10">
+      <h2 class="text-[length:var(--text-h2)]">{s.type.h2}</h2>
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="flex flex-col gap-4 rounded-2xl bg-white p-8 ring-1 ring-zand">
+          <p class="font-display text-5xl font-semibold text-polder">Fraunces</p>
+          <p class="text-mist">{s.type.display}</p>
+          <p class="font-display text-3xl text-polder">{s.type.sample}</p>
+        </div>
+        <div class="flex flex-col gap-4 rounded-2xl bg-white p-8 ring-1 ring-zand">
+          <p class="text-5xl font-semibold text-polder">Public Sans</p>
+          <p class="text-mist">{s.type.body}</p>
+          <p class="text-lg">{s.type.bodySample}</p>
+        </div>
+      </div>
+      <div class="flex flex-col">
+        <h3 class="mb-4 text-xl">{s.type.scale}</h3>
+        {scale.map((t) => (
+          <div class="grid items-baseline gap-2 border-t border-zand py-4 sm:grid-cols-[9rem_1fr]">
+            <span class="text-sm text-mist"><strong class="font-semibold text-inkt">{t.name}</strong> {t.size}</span>
+            <span class:list={[t.cls, 'truncate text-polder']}>Huurbaken</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-hb bg-zand-50">
+    <div class="container-hb grid gap-12 lg:grid-cols-2">
+      {[s.imagery, s.voice].map((block) => (
+        <div class="flex flex-col gap-5">
+          <h2 class="text-[length:var(--text-h2)]">{block.h2}</h2>
+          <ul class="flex flex-col gap-3">
+            {block.items.map((it) => <li class="flex items-start gap-3"><span class="beacon-dot mt-2.5"></span><span class="text-lg">{it}</span></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
