@@ -1,0 +1,5 @@
+Huurbaken website by intelQong (https://github.com/intelQong)
+Repository: intelQong/huurbaken-portfolio
+Commit: 0c2a59806ae2fbf72177b48b62714ae19a051365
+Tree SHA-256: 4841c1b7e89a486ad4eefb7614ae1e3a1bd92fdab8e96b2f0f034ae9865b3165
+Date: 2026-12-06T10:28:02Z

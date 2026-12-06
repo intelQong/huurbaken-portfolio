@@ -204,4 +204,8 @@ I made the decisions: the brand direction, which unique features to build, the h
 
 - **Photos:** Wikimedia Commons (CC0 and CC BY-SA). Authors and licences are listed in [src/assets/photos/CREDITS.md](src/assets/photos/CREDITS.md) and credited on the pages where the photos appear.
 - **Fictional company:** Huurbaken is fictional. All figures, names, reviews, phone numbers and addresses are test data.
-- **Licence:** © 2026 intelQong. **All rights reserved.** This is proprietary work, shared only so the Marstark hiring team can evaluate it. See [LICENSE](LICENSE).
+- **Licence:** © 2026 intelQong. **All rights reserved.** This is proprietary work. The repository is public so it can be viewed, and the Marstark hiring team may run it to evaluate my application. Any other use, including copying, deploying, reusing the brand, or training AI models, needs my written permission. See [LICENSE](LICENSE).
+- **Authorship:**
+  - Every commit is mine, and GitHub records the push times on its servers.
+  - [`proof/authorship.txt`](proof/authorship.txt) records this repository's commit and the content hash of its files. Its [OpenTimestamps proof](proof/authorship.txt.ots) anchors that record in the Bitcoin blockchain, dated 6 December 2026. Verify it with `ots verify proof/authorship.txt.ots`.
+  - Authorship is also embedded in the site's HTML, structured data, CSS and logo files.
