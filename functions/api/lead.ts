@@ -14,8 +14,10 @@ const FORM_ERROR: Record<Locale, { turnstile: string; server: string }> = {
   },
 };
 
-// Fields echoed back to the form after a no-JS failure, so nothing typed is lost.
-const ECHO = ['postcode', 'house_number', 'property_type', 'units', 'rental_status', 'value_range', 'name', 'email', 'phone', 'role', 'contact_moment', 'message'];
+// Property fields echoed back to the form after a no-JS failure. Contact details (name, email,
+// phone, message) are personal data and never go into a URL, where they would end up in
+// browser history and server logs; the browser's back button and autofill restore them.
+const ECHO = ['postcode', 'house_number', 'property_type', 'units', 'rental_status', 'value_range'];
 
 async function verifyTurnstile(secret: string, token: string, ip: string | null): Promise<boolean> {
   if (!token) return false;
@@ -68,7 +70,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   const back = (extra: Record<string, string>) => {
     const q = new URLSearchParams({ error: '1', ...extra });
-    for (const k of ECHO) if (input[k]) q.set(k, input[k].slice(0, 2000));
+    for (const k of ECHO) if (input[k]) q.set(k, input[k].slice(0, 20));
     return Response.redirect(`${origin}${path('sell', locale)}?${q}`, 303);
   };
   const success = (ref: string) =>
