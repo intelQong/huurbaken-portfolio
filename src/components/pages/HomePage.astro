@@ -1,0 +1,172 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import MiniForm from '../MiniForm.astro';
+import IsoStreet from '../IsoStreet.astro';
+import { home } from '../../i18n/pages/home';
+import { t } from '../../i18n/ui';
+import { path, type Locale } from '../../i18n/routes';
+import utrecht from '../../assets/photos/utrecht-oudegracht.jpg';
+import resident from '../../assets/photos/haarlem-resident.jpg';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = home[locale];
+const u = t(locale);
+const tel = `tel:${u.phone.replace(/\s/g, '')}`;
+---
+<Base locale={locale} routeKey="home" title={s.title} description={s.description}>
+  <!-- Hero: the street at dusk is the one bold moment on the page -->
+  <section data-hero class="relative overflow-hidden bg-polder text-papier">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_85%_110%,rgb(224_112_63/0.18),transparent_60%)]"></div>
+    <div class="container-hb relative grid items-center gap-10 pt-10 pb-12 sm:pt-14 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:pt-16 lg:pb-20">
+      <div class="flex flex-col gap-6">
+        <h1 class="max-w-[19ch] text-[length:var(--text-display)] text-papier">{s.hero.h1}</h1>
+        <p class="max-w-[52ch] text-lg text-papier/80 sm:text-xl">{s.hero.sub}</p>
+        <MiniForm locale={locale} class="max-w-xl text-inkt" />
+      </div>
+      <IsoStreet locale={locale} class="mx-auto w-full max-w-[40rem] lg:max-w-none" />
+    </div>
+  </section>
+
+  <!-- Context: why owners are selling now, said honestly -->
+  <section class="section-hb">
+    <div class="container-hb grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+      <div class="flex flex-col gap-6" data-reveal>
+        <h2 class="max-w-[20ch] text-[length:var(--text-h2)]">{s.context.h2}</h2>
+        {s.context.p.map((p) => <p class="max-w-[62ch] text-lg text-inkt/85">{p}</p>)}
+      </div>
+      <figure class="relative self-start" data-reveal>
+        <Image src={utrecht} alt={s.context.photoAlt} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 40vw, 100vw" class="aspect-[4/3] w-full rounded-2xl object-cover" />
+        <figcaption class="mt-2 text-sm text-mist">Oudegracht, Utrecht. {locale === 'nl' ? 'Foto' : 'Photo'}: <a class="underline" href="https://commons.wikimedia.org/wiki/File:Utrecht,_RM-panden_aan_de_Oudegracht_317-329oneven_foto4_2015-11-01_09.16.jpg" rel="noopener">Michielverbeek</a>, CC BY-SA 4.0</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- How it works: a real sequence, so numbered -->
+  <section class="section-hb bg-zand-50">
+    <div class="container-hb flex flex-col gap-12">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <h2 class="text-[length:var(--text-h2)]">{s.how.h2}</h2>
+        <a href={path('how', locale)} class="font-semibold text-polder underline decoration-baksteen decoration-2 underline-offset-4 hover:decoration-polder">{s.how.link}</a>
+      </div>
+      <ol class="grid gap-10 md:grid-cols-3 md:gap-8">
+        {s.how.steps.map((step, i) => (
+          <li class="relative flex flex-col gap-3 border-t-2 border-polder pt-6" data-reveal>
+            <span class="font-display text-5xl font-semibold leading-none text-baksteen">{i + 1}</span>
+            <h3 class="text-[length:var(--text-h3)]">{step.t}</h3>
+            <p class="text-inkt/80">{step.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Why sell to us -->
+  <section class="section-hb">
+    <div class="container-hb grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <figure class="order-2 lg:order-1" data-reveal>
+        <Image src={resident} alt={s.why.photoAlt} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 45vw, 100vw" class="aspect-[5/4] w-full rounded-2xl object-cover object-[60%_50%]" />
+      </figure>
+      <div class="order-1 flex flex-col gap-8 lg:order-2">
+        <h2 class="text-[length:var(--text-h2)]">{s.why.h2}</h2>
+        <dl class="grid gap-7 sm:grid-cols-2">
+          {s.why.points.map((pt) => (
+            <div class="flex flex-col gap-2" data-reveal>
+              <dt class="flex items-center gap-3 font-display text-xl font-semibold text-polder"><span class="beacon-dot"></span>{pt.t}</dt>
+              <dd class="text-inkt/80">{pt.d}</dd>
+            </div>
+          ))}
+        </dl>
+        <a href={path('sell', locale)} class="btn btn-primary self-start">{u.cta}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we buy: a typographic index, not a card grid -->
+  <section class="section-hb bg-polder text-papier">
+    <div class="container-hb grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div class="flex flex-col gap-5 lg:sticky lg:top-28 lg:self-start">
+        <h2 class="text-[length:var(--text-h2)] text-papier">{s.buy.h2}</h2>
+        <p class="max-w-[42ch] text-lg text-papier/80">{s.buy.intro}</p>
+        <a href={path('buy', locale)} class="self-start font-semibold text-papier underline decoration-baksteen-300 decoration-2 underline-offset-4 hover:decoration-papier">{s.buy.link}</a>
+      </div>
+      <ul class="flex flex-col">
+        {s.buy.items.map((it) => (
+          <li class="grid gap-2 border-t border-papier/15 py-6 last:border-b sm:grid-cols-[14rem_1fr] sm:gap-8" data-reveal>
+            <h3 class="text-2xl text-papier">{it.t}</h3>
+            <p class="text-papier/75">{it.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Proof: one voice, a few facts -->
+  <section class="section-hb">
+    <div class="container-hb flex flex-col gap-14">
+      <dl class="grid gap-6 border-b border-zand pb-12 sm:grid-cols-3">
+        {s.proof.figures.map((f) => (
+          <div class="flex flex-col-reverse gap-1">
+            <dt class="text-mist">{f.l}</dt>
+            <dd class="font-display text-4xl font-semibold text-polder sm:text-5xl">{f.n}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="grid gap-10 lg:grid-cols-[1.4fr_0.6fr] lg:gap-16">
+        <figure class="flex flex-col gap-6" data-reveal>
+          <blockquote class="font-display text-[clamp(1.5rem,1.1rem+1.6vw,2.4rem)] font-normal leading-snug text-polder">
+            <p>“{s.proof.quote}”</p>
+          </blockquote>
+          <figcaption class="flex items-center gap-3">
+            <span class="inline-flex size-11 items-center justify-center rounded-full bg-zand font-display text-lg font-semibold text-polder" aria-hidden="true">MV</span>
+            <span><strong class="block">{s.proof.author}</strong><span class="text-mist">{s.proof.role}</span></span>
+          </figcaption>
+        </figure>
+        <ul class="flex flex-col gap-6 lg:border-l lg:border-zand lg:pl-10">
+          {s.proof.more.map((m) => (
+            <li class="flex flex-col gap-1.5" data-reveal>
+              <p class="font-display text-xl text-polder">“{m.q}”</p>
+              <p class="text-sm text-mist">{m.a}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ teaser -->
+  <section class="section-hb bg-zand-50">
+    <div class="container-hb grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div class="flex flex-col gap-4">
+        <h2 class="text-[length:var(--text-h2)]">{s.faq.h2}</h2>
+        <a href={path('faq', locale)} class="self-start font-semibold text-polder underline decoration-baksteen decoration-2 underline-offset-4">{s.faq.link}</a>
+      </div>
+      <div class="flex flex-col">
+        {s.faq.items.map((f) => (
+          <details class="group border-t border-polder/15 last:border-b">
+            <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-xl font-semibold text-polder [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <svg class="size-6 shrink-0 transition-transform duration-300 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="max-w-[62ch] pb-6 text-inkt/80">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final call to action -->
+  <section class="bg-polder text-papier">
+    <div class="container-hb flex flex-col items-start gap-6 py-20 sm:py-24 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex max-w-2xl flex-col gap-3">
+        <h2 class="text-[length:var(--text-h2)] text-papier">{s.final.h2}</h2>
+        <p class="text-lg text-papier/80">{s.final.p}</p>
+      </div>
+      <div class="flex w-full flex-col gap-3 sm:w-auto sm:items-end">
+        <a href={path('sell', locale)} class="btn btn-primary w-full text-lg sm:w-auto">{u.cta}</a>
+        <p class="text-papier/75">{s.final.orCall} <a href={tel} class="font-semibold text-papier underline underline-offset-2">{u.phone}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -12,7 +12,7 @@ const field = 'block w-full min-h-12 rounded-xl border border-zand bg-white px-4
 ---
 <form data-mini-form method="get" action={path('sell', locale)} class:list={['rounded-2xl bg-white/95 p-4 shadow-[0_20px_50px_-28px_rgb(31_61_54/0.45)] ring-1 ring-zand sm:p-5', cls]}>
   <p class="mb-3 font-display text-lg font-semibold text-polder">{L.title}</p>
-  <div class="grid grid-cols-[1fr_5.5rem] gap-3 sm:grid-cols-[1fr_5.5rem_1.3fr]">
+  <div class="grid grid-cols-[1fr_6rem] gap-3">
     <div>
       <label for="mf-postcode" class="mb-1 block text-sm font-semibold">{s.fields.postcode}</label>
       <input id="mf-postcode" name="postcode" class:list={[field, 'uppercase placeholder:normal-case']} required autocomplete="postal-code" maxlength="7" placeholder="3511 AW" />
@@ -21,7 +21,7 @@ const field = 'block w-full min-h-12 rounded-xl border border-zand bg-white px-4
       <label for="mf-house" class="mb-1 block text-sm font-semibold">{L.no}</label>
       <input id="mf-house" name="house_number" class={field} required maxlength="12" autocomplete="address-line2" />
     </div>
-    <div class="col-span-2 sm:col-span-1">
+    <div class="col-span-2">
       <label for="mf-type" class="mb-1 block text-sm font-semibold">{s.fields.property_type}</label>
       <select id="mf-type" name="property_type" class:list={[field, 'appearance-none bg-[url(/icons/chevron.svg)] bg-[length:1.1rem] bg-[position:right_1rem_center] bg-no-repeat pr-10']}>
         {PROPERTY_TYPES.map((v) => <option value={v}>{s.options.property_type[v]}</option>)}
