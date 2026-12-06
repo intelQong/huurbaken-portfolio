@@ -126,3 +126,28 @@ writeFileSync(
   ) + '\n',
 );
 console.log('brand assets written:', Object.keys(files).length + 6, 'files');
+
+// Open Graph images (1200×630), one per language, headline as outlines.
+const body = opentype.parse(readFileSync('node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff').buffer);
+const textPath = (txt, x, y, size, fill) => {
+  const p = body.getPath(txt, x, y, size, { kerning: true });
+  const n = (v) => (Math.abs(v) < 1e-6 ? 0 : v).toFixed(1);
+  const d = p.commands.map((c) => c.type === 'M' || c.type === 'L' ? `${c.type}${n(c.x)} ${n(c.y)}` : c.type === 'Q' ? `Q${n(c.x1)} ${n(c.y1)} ${n(c.x)} ${n(c.y)}` : c.type === 'C' ? `C${n(c.x1)} ${n(c.y1)} ${n(c.x2)} ${n(c.y2)} ${n(c.x)} ${n(c.y)}` : 'Z').join('');
+  return `<path fill="${fill}" d="${d}"/>`;
+};
+mkdirSync('public/og', { recursive: true });
+const og = {
+  nl: ['Verkoop uw verhuurde woning.', 'Uw huurders blijven gewoon wonen.'],
+  en: ['Sell your rented home.', 'Your tenants simply stay.'],
+};
+for (const [lang, [l1, l2]] of Object.entries(og)) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="${C.polder}"/>
+
+${mark(C.papier, C.beaconLight, 80, 70, 2.6)}${textPath('Huurbaken', 180, 142, 52, C.papier)}
+${textPath(l1, 80, 390, 60, C.papier)}${textPath(l2, 80, 470, 60, C.papier)}
+<rect x="80" y="545" width="56" height="5" rx="2.5" fill="${C.beaconLight}"/>
+</svg>`;
+  writeFileSync(`public/og/${lang}.png`, await sharp(Buffer.from(svg)).png().toBuffer());
+}
+console.log('og images written');

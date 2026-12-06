@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://huurbaken-nl.pages.dev/sitemap-index.xml

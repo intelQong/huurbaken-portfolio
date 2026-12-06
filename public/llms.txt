@@ -1,0 +1,31 @@
+# Huurbaken
+
+> Huurbaken buys rented homes and residential buildings in the Netherlands directly from their owners. Tenants stay in place on their existing contracts; owners get a written offer within five working days, pay no agent fees and choose their notary date. Huurbaken is a fictional company created for a design challenge: all figures, names, reviews and addresses on this site are test data.
+
+The site is bilingual. Dutch (nl) is the primary language, English (en) the secondary. Owners request an offer through the form on the "sell" page.
+
+## Nederlands
+
+- [Home](https://huurbaken-nl.pages.dev/nl/): verkoop uw verhuurde woning, huurders blijven wonen
+- [Hoe het werkt](https://huurbaken-nl.pages.dev/nl/hoe-het-werkt/): het proces in vijf stappen, van aanvraag tot notaris
+- [Wat wij kopen](https://huurbaken-nl.pages.dev/nl/wat-wij-kopen/): eengezinswoningen, appartementen, appartementengebouwen, wonen boven winkel, portefeuilles
+- [Over ons](https://huurbaken-nl.pages.dev/nl/over-ons/): Duits-Nederlandse belegger, principes en team
+- [Veelgestelde vragen](https://huurbaken-nl.pages.dev/nl/veelgestelde-vragen/): huurders, prijs, kosten en proces
+- [Bod aanvragen](https://huurbaken-nl.pages.dev/nl/verkopen/): het aanvraagformulier
+- [Contact](https://huurbaken-nl.pages.dev/nl/contact/): telefoon, e-mail en adres
+- [Privacy](https://huurbaken-nl.pages.dev/nl/privacy/): welke gegevens het formulier verwerkt
+
+## English
+
+- [Home](https://huurbaken-nl.pages.dev/en/): sell your rented home, your tenants stay
+- [How it works](https://huurbaken-nl.pages.dev/en/how-it-works/): the five-step process, from request to notary
+- [What we buy](https://huurbaken-nl.pages.dev/en/what-we-buy/): family homes, apartments, apartment buildings, homes above shops, portfolios
+- [About](https://huurbaken-nl.pages.dev/en/about/): German-Dutch investor, principles and team
+- [FAQ](https://huurbaken-nl.pages.dev/en/faq/): tenants, price, costs and process
+- [Request an offer](https://huurbaken-nl.pages.dev/en/sell/): the request form
+- [Contact](https://huurbaken-nl.pages.dev/en/contact/): phone, email and address
+- [Privacy](https://huurbaken-nl.pages.dev/en/privacy/): what data the form processes
+
+## Brand
+
+- [Brand guidelines](https://huurbaken-nl.pages.dev/en/brand/): logo, colours, typography, imagery and voice

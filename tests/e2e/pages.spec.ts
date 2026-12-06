@@ -49,3 +49,27 @@ test('unknown pages return a bilingual 404', async ({ page }) => {
   await expect(page.getByText('Deze pagina bestaat niet')).toBeVisible();
   await expect(page.getByText('This page doesn’t exist')).toBeVisible();
 });
+
+test('sitemap, robots.txt, llms.txt and OG images are served', async ({ request }) => {
+  const index = await request.get('/sitemap-index.xml');
+  expect(index.status()).toBe(200);
+  const map = await (await request.get('/sitemap-0.xml')).text();
+  for (const key of Object.keys(routes) as RouteKey[]) {
+    if (key === 'thanks') { expect(map).not.toContain(routes.thanks.nl); continue; }
+    for (const l of locales) expect(map, `${key} ${l}`).toContain(SITE + routes[key][l]);
+  }
+  expect(map).toContain('hreflang="en-GB"');
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toContain('Disallow: /api/');
+  expect(robots).toContain(`Sitemap: ${SITE}/sitemap-index.xml`);
+  const llms = await (await request.get('/llms.txt')).text();
+  expect(llms.startsWith('# Huurbaken')).toBe(true);
+  for (const key of ['home', 'how', 'buy', 'about', 'faq', 'sell', 'contact', 'privacy'] as RouteKey[]) {
+    for (const l of locales) expect(llms, `${key} ${l}`).toContain(SITE + routes[key][l]);
+  }
+  for (const l of locales) {
+    const og = await request.get(`/og/${l}.png`);
+    expect(og.status()).toBe(200);
+    expect(og.headers()['content-type']).toContain('image/png');
+  }
+});
