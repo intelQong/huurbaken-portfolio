@@ -1,0 +1,3 @@
+# Local development only. Cloudflare Turnstile test secret (always passes) and a local admin token.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+ADMIN_TOKEN=change-me-to-a-long-random-string
