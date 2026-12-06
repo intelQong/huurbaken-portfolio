@@ -1,0 +1,15 @@
+---
+interface Props { items: { q: string; a: string }[]; class?: string }
+const { items, class: cls = '' } = Astro.props;
+---
+<div class:list={['flex flex-col', cls]}>
+  {items.map((f) => (
+    <details class="group border-t border-polder/15 last:border-b">
+      <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-xl font-semibold text-polder [&::-webkit-details-marker]:hidden">
+        {f.q}
+        <svg class="size-6 shrink-0 transition-transform duration-300 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </summary>
+      <p class="max-w-[62ch] pb-6 text-inkt/80">{f.a}</p>
+    </details>
+  ))}
+</div>

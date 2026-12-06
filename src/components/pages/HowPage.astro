@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../PageHeader.astro';
+import Timeline from '../Timeline.astro';
+import CtaBand from '../CtaBand.astro';
+import { how } from '../../i18n/pages/how';
+import type { Locale } from '../../i18n/routes';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = how[locale];
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'HowTo', name: s.h1, description: s.description,
+  step: s.steps.map((st, i) => ({ '@type': 'HowToStep', position: i + 1, name: st.t, text: st.d })),
+};
+---
+<Base locale={locale} routeKey="how" title={s.title} description={s.description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <PageHeader title={s.h1} intro={s.intro} />
+  <section class="pb-20 sm:pb-28">
+    <div class="container-hb"><Timeline steps={s.steps} /></div>
+  </section>
+  <section class="section-hb bg-zand-50">
+    <div class="container-hb grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <h2 class="text-[length:var(--text-h2)]">{s.forTenants.h2}</h2>
+      <ul class="flex flex-col gap-4">
+        {s.forTenants.items.map((it) => <li class="flex items-start gap-3 text-lg"><span class="beacon-dot mt-2.5"></span>{it}</li>)}
+      </ul>
+    </div>
+  </section>
+  <CtaBand locale={locale} title={s.cta.h2} text={s.cta.p} />
+</Base>

@@ -1,0 +1,40 @@
+---
+// Process timeline. The connecting line draws itself as the section scrolls into view
+// (CSS scroll-driven animation); without support or with reduced motion it is fully drawn.
+interface Props { steps: { t: string; time: string; d: string }[] }
+const { steps } = Astro.props;
+---
+<ol class="timeline relative grid gap-10 xl:grid-cols-5 xl:gap-6">
+  <span class="timeline-track pointer-events-none absolute top-2 bottom-2 left-[0.6875rem] w-0.5 bg-zand xl:top-[0.6875rem] xl:right-2 xl:bottom-auto xl:left-2 xl:h-0.5 xl:w-auto" aria-hidden="true">
+    <span class="timeline-fill absolute inset-0 origin-top bg-polder xl:origin-left"></span>
+  </span>
+  {steps.map((s, i) => (
+    <li class="timeline-step relative grid grid-cols-[1.5rem_1fr] gap-x-5 xl:grid-cols-1 xl:gap-y-5">
+      <span class="relative z-10 mt-0.5 flex size-6 items-center justify-center rounded-full bg-papier ring-2 ring-polder xl:mt-0" aria-hidden="true">
+        <span class="timeline-dot size-2.5 rounded-full bg-baksteen"></span>
+      </span>
+      <div class="flex flex-col gap-2">
+        <p class="text-sm font-semibold text-baksteen-600">{s.time}</p>
+        <h3 class="text-[length:var(--text-h3)]"><span class="sr-only">{i + 1}. </span>{s.t}</h3>
+        <p class="text-inkt/80">{s.d}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+<style>
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .timeline-fill {
+        transform: scaleY(0);
+        animation: hb-draw-y linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 60%;
+      }
+      @media (min-width: 80rem) {
+        .timeline-fill { transform: scaleX(0); animation-name: hb-draw-x; }
+      }
+    }
+  }
+  @keyframes hb-draw-y { to { transform: scaleY(1); } }
+  @keyframes hb-draw-x { to { transform: scaleX(1); } }
+</style>

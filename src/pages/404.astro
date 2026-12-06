@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { info } from '../i18n/pages/info';
+const { nl, en } = { nl: info.nl.notFound, en: info.en.notFound };
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{nl.title} · {en.title} · Huurbaken</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="flex min-h-dvh flex-col bg-papier">
+    <header class="container-hb flex h-[4.5rem] items-center"><a href="/" class="rounded-lg p-1"><Logo /></a></header>
+    <main class="container-hb grid flex-1 content-center gap-12 py-16 md:grid-cols-2">
+      <section class="flex flex-col items-start gap-4">
+        <p class="font-display text-7xl font-semibold text-baksteen">404</p>
+        <h1 class="text-[length:var(--text-h2)]">{nl.h1}</h1>
+        <p class="text-lg text-mist">{nl.p}</p>
+        <a href="/nl/" class="btn btn-primary">{nl.home}</a>
+      </section>
+      <section lang="en" class="flex flex-col items-start gap-4 md:pt-[5.5rem]">
+        <h2 class="text-[length:var(--text-h2)]">{en.h1}</h2>
+        <p class="text-lg text-mist">{en.p}</p>
+        <a href="/en/" class="btn btn-secondary">{en.home}</a>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+---
+import { path, type Locale } from '../i18n/routes';
+import { t } from '../i18n/ui';
+interface Props { locale: Locale; title: string; text: string }
+const { locale, title, text } = Astro.props;
+const u = t(locale);
+---
+<section class="bg-polder text-papier">
+  <div class="container-hb flex flex-col items-start gap-6 py-20 sm:py-24 lg:flex-row lg:items-center lg:justify-between">
+    <div class="flex max-w-2xl flex-col gap-3">
+      <h2 class="text-[length:var(--text-h2)] text-papier">{title}</h2>
+      <p class="text-lg text-papier/80">{text}</p>
+    </div>
+    <div class="flex w-full flex-col gap-3 sm:w-auto sm:items-end">
+      <a href={path('sell', locale)} class="btn btn-primary w-full text-lg sm:w-auto">{u.cta}</a>
+      <a href={`tel:${u.phone.replace(/\s/g, '')}`} class="font-semibold text-papier/85 underline underline-offset-2 hover:text-white">{u.phone}</a>
+    </div>
+  </div>
+</section>

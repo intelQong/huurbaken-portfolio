@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../PageHeader.astro';
+import CtaBand from '../CtaBand.astro';
+import { info } from '../../i18n/pages/info';
+import { home } from '../../i18n/pages/home';
+import type { Locale } from '../../i18n/routes';
+import leiden from '../../assets/photos/leiden-waterfront.jpg';
+import keizersgracht from '../../assets/photos/amsterdam-keizersgracht.jpg';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = info[locale].buy;
+const f = home[locale].final;
+---
+<Base locale={locale} routeKey="buy" title={s.title} description={s.description}>
+  <PageHeader title={s.h1} intro={s.intro} />
+  <section class="pb-20">
+    <div class="container-hb">
+      <figure>
+        <Image src={leiden} alt={s.photoAlt} widths={[640, 1024, 1600]} sizes="(min-width: 1280px) 1200px, 100vw" class="aspect-[21/9] w-full rounded-2xl object-cover" loading="eager" />
+        <figcaption class="mt-2 text-sm text-mist"><a class="underline" href="https://commons.wikimedia.org/wiki/File:Leiden,_straatzicht_centrum_2007-04-18_11.19.JPG" rel="noopener">{s.photoCredit}</a></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="pb-20 sm:pb-28">
+    <div class="container-hb">
+      <ul class="flex flex-col">
+        {s.types.map((ty) => (
+          <li class="grid gap-3 border-t border-zand py-8 last:border-b md:grid-cols-[1fr_1fr_1.6fr] md:gap-8" data-reveal>
+            <h2 class="text-[length:var(--text-h3)]">{ty.t}</h2>
+            <p class="font-semibold text-baksteen-600">{ty.range}</p>
+            <p class="text-inkt/80">{ty.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="section-hb bg-zand-50">
+    <div class="container-hb grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div class="flex flex-col gap-10">
+        <div class="flex flex-col gap-5">
+          <h2 class="text-[length:var(--text-h2)]">{s.criteria.h2}</h2>
+          <ul class="flex flex-col gap-3">{s.criteria.items.map((it) => <li class="flex items-start gap-3 text-lg"><span class="beacon-dot mt-2.5"></span>{it}</li>)}</ul>
+        </div>
+        <div class="flex flex-col gap-3">
+          <h2 class="text-[length:var(--text-h3)]">{s.not.h2}</h2>
+          <p class="max-w-[56ch] text-inkt/80">{s.not.p}</p>
+        </div>
+      </div>
+      <figure>
+        <Image src={keizersgracht} alt="" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 45vw, 100vw" class="aspect-[4/3] w-full rounded-2xl object-cover" />
+        <figcaption class="mt-2 text-sm text-mist">Keizersgracht, Amsterdam. <a class="underline" href="https://commons.wikimedia.org/wiki/File:Amsterdam_-_Keizersgracht_177.JPG" rel="noopener">Rudolphous</a>, CC BY-SA 3.0</figcaption>
+      </figure>
+    </div>
+  </section>
+  <CtaBand locale={locale} title={f.h2} text={f.p} />
+</Base>

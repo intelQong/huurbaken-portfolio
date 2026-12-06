@@ -1,0 +1,11 @@
+---
+interface Props { title: string; intro?: string; tone?: 'light' | 'sand' }
+const { title, intro, tone = 'light' } = Astro.props;
+---
+<section class:list={['pt-14 pb-14 sm:pt-20 sm:pb-16', tone === 'sand' && 'bg-zand-50']}>
+  <div class="container-hb flex flex-col gap-6">
+    <h1 class="max-w-[22ch] text-[length:var(--text-display)]">{title}</h1>
+    {intro && <p class="max-w-[60ch] text-xl text-inkt/80">{intro}</p>}
+    <slot />
+  </div>
+</section>

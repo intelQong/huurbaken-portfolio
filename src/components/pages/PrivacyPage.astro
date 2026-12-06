@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../PageHeader.astro';
+import { info } from '../../i18n/pages/info';
+import type { Locale } from '../../i18n/routes';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = info[locale].privacy;
+---
+<Base locale={locale} routeKey="privacy" title={s.title} description={s.description}>
+  <PageHeader title={s.h1}><p class="text-mist">{s.updated}</p></PageHeader>
+  <section class="pb-20 sm:pb-28">
+    <div class="container-hb flex max-w-3xl flex-col gap-10 lg:ml-[max(0px,calc((100vw-80rem)/2))]">
+      {s.sections.map((sec) => (
+        <div class="flex flex-col gap-3">
+          <h2 class="text-[length:var(--text-h3)]">{sec.h}</h2>
+          <p class="text-lg text-inkt/85">{sec.p}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

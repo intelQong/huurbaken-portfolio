@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../PageHeader.astro';
+import CtaBand from '../CtaBand.astro';
+import { info } from '../../i18n/pages/info';
+import { home } from '../../i18n/pages/home';
+import type { Locale } from '../../i18n/routes';
+import resident from '../../assets/photos/haarlem-resident.jpg';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = info[locale].about;
+const f = home[locale].final;
+---
+<Base locale={locale} routeKey="about" title={s.title} description={s.description}>
+  <PageHeader title={s.h1} intro={s.intro} />
+  <section class="pb-20 sm:pb-28">
+    <div class="container-hb grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+      <div class="flex flex-col gap-8">
+        <h2 class="text-[length:var(--text-h2)]">{s.principlesTitle}</h2>
+        <ol class="flex flex-col">
+          {s.principles.map((p) => (
+            <li class="flex flex-col gap-2 border-t border-zand py-6 last:border-b" data-reveal>
+              <h3 class="flex items-center gap-3 text-[length:var(--text-h3)]"><span class="beacon-dot"></span>{p.t}</h3>
+              <p class="max-w-[56ch] text-inkt/80">{p.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <Image src={resident} alt={s.photoAlt} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 40vw, 100vw" class="aspect-[4/5] w-full rounded-2xl object-cover object-[60%_50%]" />
+    </div>
+  </section>
+  <section class="section-hb bg-zand-50">
+    <div class="container-hb flex flex-col gap-10">
+      <h2 class="text-[length:var(--text-h2)]">{s.teamTitle}</h2>
+      <ul class="grid grid-cols-2 gap-6 lg:grid-cols-4">
+        {s.team.map((m) => (
+          <li class="flex flex-col gap-3">
+            <span class="flex aspect-square w-full items-center justify-center rounded-2xl bg-polder font-display text-5xl font-semibold text-papier/90" aria-hidden="true">{m.i}</span>
+            <span><strong class="block text-lg">{m.n}</strong><span class="text-mist">{m.r}</span></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBand locale={locale} title={f.h2} text={f.p} />
+</Base>

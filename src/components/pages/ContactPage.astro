@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../PageHeader.astro';
+import { info } from '../../i18n/pages/info';
+import { t } from '../../i18n/ui';
+import { path, type Locale } from '../../i18n/routes';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = info[locale].contact;
+const u = t(locale);
+const tel = `tel:${u.phone.replace(/\s/g, '')}`;
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: 'Huurbaken', url: 'https://huurbaken.pages.dev/',
+  logo: 'https://huurbaken.pages.dev/brand/huurbaken-logo.svg', telephone: u.phone, email: u.email,
+  address: { '@type': 'PostalAddress', streetAddress: 'Oudegracht 120', postalCode: '3511 AW', addressLocality: 'Utrecht', addressCountry: 'NL' },
+  parentOrganization: { '@type': 'Organization', name: 'Huurbaken Holding GmbH', address: { '@type': 'PostalAddress', addressLocality: 'Düsseldorf', addressCountry: 'DE' } },
+};
+---
+<Base locale={locale} routeKey="contact" title={s.title} description={s.description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <PageHeader title={s.h1} intro={s.intro} />
+  <section class="pb-20 sm:pb-28">
+    <div class="container-hb grid gap-6 lg:grid-cols-3">
+      <a href={tel} class="group flex flex-col gap-2 rounded-2xl bg-white p-7 ring-1 ring-zand transition-shadow hover:ring-polder">
+        <span class="text-mist">{s.call}</span>
+        <span class="font-display text-2xl font-semibold text-polder group-hover:underline">{u.phone}</span>
+        <span class="text-sm text-mist">{u.hours}</span>
+      </a>
+      <a href={`mailto:${u.email}`} class="group flex flex-col gap-2 rounded-2xl bg-white p-7 ring-1 ring-zand transition-shadow hover:ring-polder">
+        <span class="text-mist">{s.mail}</span>
+        <span class="font-display text-2xl font-semibold break-all text-polder group-hover:underline">{u.email}</span>
+      </a>
+      <a href={path('sell', locale)} class="group flex flex-col gap-2 rounded-2xl bg-polder p-7 text-papier">
+        <span class="text-papier/75">{s.form}</span>
+        <span class="font-display text-2xl font-semibold group-hover:underline">{u.cta}</span>
+        <span class="text-sm text-papier/75">{s.formP}</span>
+      </a>
+    </div>
+    <div class="container-hb mt-12 grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
+        <div class="flex flex-col gap-1">
+          <h2 class="mb-2 text-[length:var(--text-h3)]">{s.office}</h2>
+          <address class="flex flex-col not-italic">{u.address.map((l) => <span>{l}</span>)}</address>
+          <span class="mt-2 text-sm text-mist">{s.kvk}</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 class="mb-2 text-[length:var(--text-h3)]">{s.parent}</h2>
+          <address class="flex flex-col not-italic">{s.parentAddr.map((l) => <span>{l}</span>)}</address>
+        </div>
+      </div>
+      <svg viewBox="0 0 640 380" class="h-auto w-full rounded-2xl bg-[#e9ebe3]" role="img" aria-label={s.mapAlt}>
+        <path d="M0 250 C120 230 170 300 300 280 S520 210 640 240 L640 290 C520 262 430 330 300 332 S110 285 0 300 Z" fill="#b9cdc6" />
+        <path d="M250 0 C262 90 300 150 320 200 S352 320 340 380 L304 380 C312 320 292 250 276 200 S228 80 214 0 Z" fill="#b9cdc6" />
+        <g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"><path d="M0 120 H640" /><path d="M90 0 V380" /><path d="M470 0 L540 380" /><path d="M0 50 L640 180" /></g>
+        <g stroke="#d4d8cc" stroke-width="2" fill="none"><path d="M0 120 H640" /><path d="M90 0 V380" /></g>
+        <text x="372" y="168" font-family="Public Sans Variable, sans-serif" font-size="15" fill="#5e6b66">Oudegracht</text>
+        <g transform="translate(300 200)">
+          <circle r="34" fill="#c2562f" opacity="0.15" />
+          <path d="M0 0 C-14 -18 -18 -26 -18 -34 A18 18 0 0 1 18 -34 C18 -26 14 -18 0 0 Z" fill="#1f3d36" />
+          <circle cy="-34" r="6.5" fill="#e0703f" />
+        </g>
+      </svg>
+    </div>
+  </section>
+</Base>

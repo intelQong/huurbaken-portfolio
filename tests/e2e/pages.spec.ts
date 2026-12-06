@@ -19,3 +19,33 @@ test('brand page lists every colour token and serves the logo files', async ({ p
     expect((await request.get(f)).status(), f).toBe(200);
   }
 });
+
+import { alternate, locales, routes, type RouteKey } from '../../src/i18n/routes';
+
+const SITE = 'https://huurbaken.pages.dev';
+
+for (const key of Object.keys(routes) as RouteKey[]) {
+  for (const locale of locales) {
+    const url = routes[key][locale];
+    test(`${key} (${locale}) renders with one h1, alternates and a working language switch`, async ({ page }) => {
+      const res = await page.goto(url);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('html')).toHaveAttribute('lang', locale);
+      const alt = alternate(url)!;
+      await expect(page.locator('link[rel=alternate][hreflang=nl]')).toHaveAttribute('href', SITE + alt.nl);
+      await expect(page.locator('link[rel=alternate][hreflang=en]')).toHaveAttribute('href', SITE + alt.en);
+      await expect(page.locator('[data-fictional-note]')).toBeVisible();
+      const other = locale === 'nl' ? 'en' : 'nl';
+      await page.locator('[data-lang-switch]:visible').first().click();
+      await expect(page).toHaveURL(new RegExp(`${alt[other].replace(/\//g, '\\/')}$`));
+    });
+  }
+}
+
+test('unknown pages return a bilingual 404', async ({ page }) => {
+  const res = await page.goto('/does-not-exist/');
+  expect(res?.status()).toBe(404);
+  await expect(page.getByText('Deze pagina bestaat niet')).toBeVisible();
+  await expect(page.getByText('This page doesn’t exist')).toBeVisible();
+});
