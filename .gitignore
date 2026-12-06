@@ -23,3 +23,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+.dev.vars
+.wrangler/
+test-results/
+playwright-report/
+screenshots/

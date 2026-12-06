@@ -1,3 +1,8 @@
 name = "huurbaken"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "huurbaken-leads"
+database_id = "50cb1e21-f501-4c8b-9c58-af322f2ec04b"
