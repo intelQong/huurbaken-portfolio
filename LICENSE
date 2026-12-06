@@ -1,28 +1,146 @@
+PROPRIETARY LICENSE AND COPYRIGHT NOTICE
+
 Copyright (c) 2026 intelQong (https://github.com/intelQong). All rights reserved.
 
-This repository and everything in it, including the source code, visual design,
-brand identity (the Huurbaken name treatment, logo, beacon mark and colour
-system), illustrations, copy and documentation, is the proprietary work of
-intelQong.
+1. OWNERSHIP
 
-The repository is public only so it can be viewed. Viewing and forking on
-GitHub are permitted as required by the GitHub Terms of Service. Marstark's
-hiring team may also clone and run it, solely to evaluate the author's job
-application.
+1.1 This repository and everything in it is an original work of authorship
+    owned exclusively by intelQong ("the Author"). "The Work" means: the source
+    code, compiled output, visual and interaction design, layout, the Huurbaken
+    brand identity (logo, beacon mark, wordmark treatment, colour system and
+    typography choices), the interactive isometric street illustration, all
+    written copy in every language, documentation, design specifications,
+    implementation plans and test suites, together with the live website built
+    from them.
 
-No other rights are granted. Without prior written permission from the author
-you may not copy, modify, distribute, sublicense, publish, deploy, sell, or use
-this work or any part of it for any other purpose. That includes commercial use,
-use in another product, website or client project, and use as training data
-for machine-learning models.
+1.2 The Work is protected by copyright law, including the Berne Convention for
+    the Protection of Literary and Artistic Works, the Bangladesh Copyright Act
+    2000, the copyright laws of the Netherlands, Germany and the European Union,
+    and the copyright laws of every other jurisdiction where the Work is
+    accessed.
 
-Removing or altering the author's name, copyright notices or embedded
-authorship metadata from this work or from any copy of it is not permitted.
+1.3 The Author's creation date is evidenced by the commit history of this
+    repository, GitHub's server-side push records, and the OpenTimestamps proof
+    in proof/authorship.txt.ots, which anchors the content hash of the Work in
+    the Bitcoin blockchain.
 
-Third-party components keep their own licences: open-source dependencies
-(see package.json), the Fraunces and Public Sans fonts (SIL Open Font
-License) and the photographs credited in src/assets/photos/CREDITS.md.
+2. NO LICENSE BY DEFAULT
 
-THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+2.1 Making this repository publicly visible does NOT place the Work in the
+    public domain or under any open-source licence. No right, title or licence
+    is granted by implication, estoppel, publication, conduct or otherwise,
+    except for the limited rights expressly granted in Section 3.
 
-Contact the author through https://github.com/intelQong for licensing.
+2.2 Any right not expressly granted in this document is reserved by the Author.
+
+3. LIMITED RIGHTS GRANTED
+
+3.1 Viewing. Anyone may view the Work on GitHub and on the live website, and
+    may fork it within GitHub to the extent the GitHub Terms of Service
+    require. A fork grants no right beyond viewing.
+
+3.2 Evaluation. Marstark and the individuals on its hiring team who assess the
+    Author's job application (together, "the Evaluator") receive a personal,
+    non-exclusive, non-transferable, non-sublicensable, revocable licence to
+    clone, install and run the Work on their own machines, solely to evaluate
+    the Author's application.
+
+3.3 Duration. The licence in 3.2 ends automatically at the earliest of: (a) the
+    end of the hiring process for that role, (b) 90 days after the Author first
+    submitted the Work, or (c) written notice of revocation from the Author.
+    When it ends, the Evaluator must permanently delete every copy of the Work
+    in its possession, including copies in backups, other repositories and
+    shared drives, and confirm the deletion in writing if the Author asks.
+
+3.4 Employment does not transfer ownership. If the Author is hired, ownership
+    of the Work stays with the Author unless a separate written agreement,
+    signed by the Author, expressly assigns or licenses it.
+
+4. PROHIBITED USES
+
+Unless the Author has given prior written and signed permission, no person or
+organisation, the Evaluator included, may:
+
+  (a) copy, reproduce, mirror or republish the Work or any part of it;
+  (b) modify, adapt, translate or create derivative works based on the Work,
+      including recreating its design, layout, brand, illustrations or copy
+      in another codebase, design tool or medium;
+  (c) deploy, host or operate the Work or any derivative of it, in whole or in
+      part, for any purpose other than the evaluation in Section 3.2;
+  (d) use the Work, or any part, idea or expression taken from it, in any
+      commercial product or service, client project, pitch, template, or
+      internal tool;
+  (e) sell, rent, lease, sublicense, distribute, transfer or otherwise make
+      the Work available to any third party;
+  (f) present the Work, or any part of it, as their own or as the work of
+      anyone other than the Author;
+  (g) remove, alter or obscure any copyright notice, author credit, licence
+      text, or embedded authorship metadata, including the footer credit, the
+      HTML author and copyright metadata, the structured-data creator fields,
+      the stylesheet notices, the metadata in the logo and image files, and
+      the authorship identifier "hb-88fbf6888a-intelqong";
+  (h) use the Work, or any content scraped or derived from it, to train,
+      fine-tune, evaluate or benchmark any machine-learning or artificial-
+      intelligence model, or include it in any dataset;
+  (i) scrape, crawl or download the Work or the live website in bulk by
+      automated means, except standard search-engine indexing that complies
+      with the site's robots.txt;
+  (j) use the Huurbaken name, logo or brand identity in any way that suggests
+      affiliation with, or endorsement by, the Author.
+
+5. TERMINATION AND ENFORCEMENT
+
+5.1 Any breach of this document immediately and automatically ends all rights
+    granted to the person or organisation in breach, without notice.
+
+5.2 Unauthorised use of the Work infringes the Author's copyright. The Author
+    may seek every remedy available under applicable law, including injunctive
+    relief, damages, an account of profits, statutory damages where available,
+    the costs of enforcement and legal fees, and takedown of infringing copies
+    under the US Digital Millennium Copyright Act, the EU Digital Services Act
+    or equivalent procedures.
+
+5.3 Removing or altering copyright-management information (Section 4(g)) may
+    separately violate laws protecting that information, including 17 U.S.C.
+    § 1202 and Article 7 of EU Directive 2001/29/EC.
+
+5.4 If the Author does not enforce a provision, that does not waive it.
+
+6. THIRD-PARTY COMPONENTS
+
+Open-source dependencies listed in package.json, the Fraunces and Public Sans
+typefaces (SIL Open Font License 1.1), and the photographs credited in
+src/assets/photos/CREDITS.md remain under their own licences. This document
+claims no rights in them. It covers the Author's selection, arrangement,
+modification and integration of those components and everything else in the
+Work.
+
+7. NO WARRANTY AND LIMITATION OF LIABILITY
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. TO THE FULLEST EXTENT PERMITTED BY LAW, THE AUTHOR IS NOT LIABLE FOR
+ANY CLAIM, DAMAGE OR OTHER LIABILITY ARISING FROM THE WORK OR ITS USE.
+
+8. GENERAL
+
+8.1 Governing law. This document is governed by the laws of the People's
+    Republic of Bangladesh, without regard to conflict-of-law rules. The
+    Author may also bring proceedings in any jurisdiction where an
+    infringement occurs or where the infringing party is based.
+
+8.2 Severability. If any provision is held unenforceable, it will be enforced
+    to the maximum extent permitted, and the remaining provisions stay in
+    full force.
+
+8.3 Entire terms. This document is the complete statement of the terms under
+    which the Work may be accessed. It can only be changed by a written
+    document signed by the Author.
+
+8.4 Acceptance. Viewing, cloning, running or otherwise using the Work beyond
+    reading this notice means accepting these terms. If you do not accept
+    them, you may not use the Work.
+
+9. PERMISSIONS AND CONTACT
+
+To request permission or a commercial licence, contact the Author through
+https://github.com/intelQong.
