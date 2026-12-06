@@ -1,5 +1,6 @@
 import { makeRef, validateLead, type Lead } from '../../src/lib/lead';
 import { path, type Locale } from '../../src/i18n/routes';
+import { checkStamp } from '../_lib/formstamp';
 
 interface Env { DB: D1Database; TURNSTILE_SECRET: string }
 
@@ -86,11 +87,13 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       : back({ invalid: Object.keys(result.errors).join(',') });
   }
 
-  // Turnstile needs JavaScript. A submission without any token (the no-JS form) is still
-  // accepted, but stored as unverified so it can be filtered; a token that fails is rejected.
+  // Turnstile needs JavaScript. The JS client always sends a token, so a JSON request
+  // without one is rejected. The no-JS form has no token; it must instead carry a valid
+  // signed form stamp (see formstamp.ts) and is stored as unverified so it can be filtered.
   const token = input['cf-turnstile-response'] ?? '';
   const human = token ? await verifyTurnstile(env.TURNSTILE_SECRET, token, request.headers.get('CF-Connecting-IP')) : false;
-  if (token && !human) {
+  const noJsOk = !token && !wantsJson && (await checkStamp(env.TURNSTILE_SECRET, input.form_ts ?? ''));
+  if (!human && !noJsOk) {
     return wantsJson
       ? Response.json({ ok: false, errors: { form: FORM_ERROR[locale].turnstile } }, { status: 403 })
       : back({ reason: 'turnstile' });
