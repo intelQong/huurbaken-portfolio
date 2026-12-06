@@ -27,4 +27,6 @@ jobs:
       # Skipped until the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets exist.
       - name: Deploy to Cloudflare Pages
         if: env.CLOUDFLARE_API_TOKEN != ''
-        run: npx wrangler pages deploy dist --project-name huurbaken-nl --branch ${{ github.head_ref || github.ref_name }} --commit-hash ${{ github.sha }}
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: npx wrangler pages deploy dist --project-name huurbaken-nl --branch "$BRANCH" --commit-hash "$GITHUB_SHA"
