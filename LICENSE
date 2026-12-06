@@ -1,0 +1,18 @@
+Copyright (c) 2026 intelQong. All rights reserved.
+
+This repository and everything in it (source code, design, brand identity,
+logo, illustrations, copy and documentation) is proprietary.
+
+Permission is granted only to the Marstark hiring team to view and run this
+work for the sole purpose of evaluating the author's job application.
+
+No other rights are granted. Without prior written permission from the author
+you may not copy, modify, distribute, sublicense, publish, deploy, or use this
+work or any part of it, in whole or in part, for any other purpose, including
+commercial use or use in another product, website or client project.
+
+Third-party components keep their own licences: open-source dependencies
+(see package.json), the Fraunces and Public Sans fonts (SIL Open Font
+License) and photographs credited in src/assets/photos/CREDITS.md.
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
