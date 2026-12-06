@@ -1,0 +1,279 @@
+---
+import { path, type Locale } from '../i18n/routes';
+import { sell } from '../i18n/pages/sell';
+import { LEAD_MESSAGES, MOMENTS, PROPERTY_TYPES, RENTAL, ROLES, VALUE_RANGES } from '../lib/lead';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = sell[locale];
+const msg = LEAD_MESSAGES[locale];
+const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? '1x00000000000000000000AA';
+
+const input = 'block w-full min-h-12 rounded-xl border border-zand bg-papier/60 px-4 text-base text-inkt placeholder:text-mist/70 transition-colors focus:border-polder focus:bg-white focus:outline-none focus:ring-2 focus:ring-polder/20 aria-[invalid=true]:border-baksteen-600 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-baksteen/20';
+const label = 'mb-1.5 block text-[0.95rem] font-semibold text-inkt';
+const hint = 'mt-1.5 text-sm text-mist';
+const err = 'mt-1.5 flex items-start gap-1.5 text-sm font-medium text-baksteen-600';
+const radioCard = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-zand bg-papier/60 px-4 py-2 text-[0.95rem] font-medium transition-colors hover:border-polder/50 has-[:checked]:border-polder has-[:checked]:bg-polder/[0.06] has-[:checked]:ring-1 has-[:checked]:ring-polder has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-baksteen';
+const radioDot = 'size-5 shrink-0 appearance-none rounded-full border-2 border-mist/60 bg-white checked:border-[6px] checked:border-polder focus:outline-none';
+
+const Err = (name: keyof typeof msg) => ({ id: `lf-err-${name}`, 'data-error-for': name, hidden: true, class: err, text: msg[name] });
+const steps = s.steps.length;
+---
+<form
+  data-lead-form
+  data-locale={locale}
+  data-thanks={path('thanks', locale)}
+  method="post"
+  action="/api/lead"
+  class="relative rounded-3xl bg-white p-5 shadow-[0_1px_0_var(--color-zand),0_24px_60px_-30px_rgb(31_61_54/0.35)] ring-1 ring-zand/70 sm:p-8"
+>
+  <input type="hidden" name="locale" value={locale} />
+  <div class="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
+    <label for="lf-website">Website</label>
+    <input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <ol class="mb-7 hidden grid-cols-3 gap-2 [.js_&]:grid" aria-hidden="true">
+    {s.steps.map((name, i) => (
+      <li data-progress={i + 1} class="group flex flex-col gap-2">
+        <span class="h-1.5 rounded-full bg-zand transition-colors duration-300 group-data-[state=done]:bg-polder group-data-[state=current]:bg-baksteen"></span>
+        <span class="text-xs font-semibold text-mist group-data-[state=current]:text-inkt sm:text-sm">{name}</span>
+      </li>
+    ))}
+  </ol>
+
+  <div data-form-banner role="alert" class="mb-6 empty:hidden rounded-xl bg-baksteen/10 px-4 py-3 text-[0.95rem] font-medium text-[#7d3415]" data-msg-invalid={s.errorBanner} data-msg-turnstile={s.errorTurnstile} data-msg-server={s.errorServer} data-msg-network={s.errorNetwork}></div>
+
+  <!-- Step 1 -->
+  <fieldset data-step="1" class="flex flex-col gap-5">
+    <legend class="mb-5 flex w-full items-baseline justify-between gap-3">
+      <span class="font-display text-2xl font-semibold text-polder">{s.steps[0]}</span>
+      <span class="text-sm text-mist hidden [.js_&]:inline">{s.stepOf(1, steps)}</span>
+    </legend>
+    <div class="grid gap-5 sm:grid-cols-[1.3fr_1fr]">
+      <div>
+        <label for="lf-postcode" class={label}>{s.fields.postcode}</label>
+        <input id="lf-postcode" name="postcode" class:list={[input, 'uppercase placeholder:normal-case']} required autocomplete="postal-code" inputmode="text" maxlength="7" pattern="\s*[1-9][0-9]{3}\s*[A-Za-z]{2}\s*" placeholder={s.fields.postcodeHint} aria-describedby="lf-err-postcode" />
+        <p {...Err('postcode')}>{msg.postcode}</p>
+      </div>
+      <div>
+        <label for="lf-house_number" class={label}>{s.fields.house_number}</label>
+        <input id="lf-house_number" name="house_number" class={input} required autocomplete="address-line2" maxlength="12" pattern="\s*[0-9]{1,5}\s?[A-Za-z0-9\-]{0,6}\s*" placeholder="12a" aria-describedby="lf-err-house_number" />
+        <p {...Err('house_number')}>{msg.house_number}</p>
+      </div>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-[1.3fr_1fr]">
+      <div>
+        <label for="lf-property_type" class={label}>{s.fields.property_type}</label>
+        <select id="lf-property_type" name="property_type" class:list={[input, 'appearance-none bg-[url(/icons/chevron.svg)] bg-[length:1.1rem] bg-[position:right_1rem_center] bg-no-repeat pr-10']} required aria-describedby="lf-err-property_type">
+          <option value="" disabled selected>{s.choose}</option>
+          {PROPERTY_TYPES.map((v) => <option value={v}>{s.options.property_type[v]}</option>)}
+        </select>
+        <p {...Err('property_type')}>{msg.property_type}</p>
+      </div>
+      <div>
+        <label for="lf-units" class={label}>{s.fields.units}</label>
+        <input id="lf-units" name="units" class={input} type="number" inputmode="numeric" min="1" max="10000" step="1" value="1" required aria-describedby="lf-units-hint lf-err-units" />
+        <p id="lf-units-hint" class={hint}>{s.fields.unitsHint}</p>
+        <p {...Err('units')}>{msg.units}</p>
+      </div>
+    </div>
+    <div role="radiogroup" aria-labelledby="lf-rental-label" aria-describedby="lf-err-rental_status">
+      <p id="lf-rental-label" class={label}>{s.fields.rental_status}</p>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {RENTAL.map((v, i) => (
+          <label class={radioCard}><input type="radio" name="rental_status" value={v} class={radioDot} required={i === 0} />{s.options.rental_status[v]}</label>
+        ))}
+      </div>
+      <p {...Err('rental_status')}>{msg.rental_status}</p>
+    </div>
+    <div>
+      <label for="lf-value_range" class={label}>{s.fields.value_range} <span class="font-normal text-mist">({s.optional})</span></label>
+      <select id="lf-value_range" name="value_range" class:list={[input, 'appearance-none bg-[url(/icons/chevron.svg)] bg-[length:1.1rem] bg-[position:right_1rem_center] bg-no-repeat pr-10']} aria-describedby="lf-err-value_range">
+        <option value="">{s.noValue}</option>
+        {VALUE_RANGES.map((v) => <option value={v}>{s.options.value_range[v]}</option>)}
+      </select>
+      <p {...Err('value_range')}>{msg.value_range}</p>
+    </div>
+    <div class="hidden justify-end pt-2 [.js_&]:flex">
+      <button type="button" data-next class="btn btn-primary w-full sm:w-auto">{s.next}
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </fieldset>
+
+  <!-- Step 2 -->
+  <fieldset data-step="2" class="mt-10 flex flex-col gap-5 [.js_&]:mt-0">
+    <legend class="mb-5 flex w-full items-baseline justify-between gap-3">
+      <span class="font-display text-2xl font-semibold text-polder">{s.steps[1]}</span>
+      <span class="text-sm text-mist hidden [.js_&]:inline">{s.stepOf(2, steps)}</span>
+    </legend>
+    <div>
+      <label for="lf-name" class={label}>{s.fields.name}</label>
+      <input id="lf-name" name="name" class={input} required minlength="2" maxlength="100" autocomplete="name" aria-describedby="lf-err-name" />
+      <p {...Err('name')}>{msg.name}</p>
+    </div>
+    <div class="grid gap-5 md:grid-cols-2">
+      <div>
+        <label for="lf-email" class={label}>{s.fields.email}</label>
+        <input id="lf-email" name="email" type="email" class={input} required maxlength="254" autocomplete="email" inputmode="email" aria-describedby="lf-err-email" />
+        <p {...Err('email')}>{msg.email}</p>
+      </div>
+      <div>
+        <label for="lf-phone" class={label}>{s.fields.phone}</label>
+        <input id="lf-phone" name="phone" type="tel" class={input} required autocomplete="tel" inputmode="tel" pattern="\s*\+?[0-9\s()\-]{8,20}\s*" placeholder="06 12345678" aria-describedby="lf-err-phone" />
+        <p {...Err('phone')}>{msg.phone}</p>
+      </div>
+    </div>
+    <div role="radiogroup" aria-labelledby="lf-role-label" aria-describedby="lf-err-role">
+      <p id="lf-role-label" class={label}>{s.fields.role}</p>
+      <div class="grid gap-3 sm:grid-cols-3">
+        {ROLES.map((v, i) => (
+          <label class={radioCard}><input type="radio" name="role" value={v} class={radioDot} required={i === 0} checked={i === 0} />{s.options.role[v]}</label>
+        ))}
+      </div>
+      <p {...Err('role')}>{msg.role}</p>
+    </div>
+    <div role="radiogroup" aria-labelledby="lf-moment-label" aria-describedby="lf-err-contact_moment">
+      <p id="lf-moment-label" class={label}>{s.fields.contact_moment}</p>
+      <div class="grid grid-cols-3 gap-3">
+        {MOMENTS.map((v, i) => (
+          <label class:list={[radioCard, 'justify-center px-2 sm:justify-start sm:px-4']}><input type="radio" name="contact_moment" value={v} class={radioDot} required={i === 0} />{s.options.contact_moment[v]}</label>
+        ))}
+      </div>
+      <p {...Err('contact_moment')}>{msg.contact_moment}</p>
+    </div>
+    <div class="hidden flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-between [.js_&]:flex">
+      <button type="button" data-prev class="btn btn-secondary w-full sm:w-auto">{s.prev}</button>
+      <button type="button" data-next class="btn btn-primary w-full sm:w-auto">{s.next}
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </fieldset>
+
+  <!-- Step 3 -->
+  <fieldset data-step="3" class="mt-10 flex flex-col gap-5 [.js_&]:mt-0">
+    <legend class="mb-5 flex w-full items-baseline justify-between gap-3">
+      <span class="font-display text-2xl font-semibold text-polder">{s.steps[2]}</span>
+      <span class="text-sm text-mist hidden [.js_&]:inline">{s.stepOf(3, steps)}</span>
+    </legend>
+    <div>
+      <label for="lf-message" class={label}>{s.fields.message} <span class="font-normal text-mist">({s.optional})</span></label>
+      <textarea id="lf-message" name="message" rows="4" maxlength="2000" class:list={[input, 'min-h-28 py-3']} aria-describedby="lf-message-hint lf-err-message"></textarea>
+      <p id="lf-message-hint" class={hint}>{s.fields.messageHint}</p>
+      <p {...Err('message')}>{msg.message}</p>
+    </div>
+    <div>
+      <label class="flex cursor-pointer items-start gap-3 rounded-xl bg-papier/70 p-4 text-[0.95rem] leading-snug">
+        <input type="checkbox" name="consent" required class="mt-0.5 size-5 shrink-0 accent-polder" aria-describedby="lf-err-consent" />
+        <span>{s.fields.consent} <a href={path('privacy', locale)} class="font-semibold text-polder underline underline-offset-2" target="_blank">{s.fields.privacyLink}</a>.</span>
+      </label>
+      <p {...Err('consent')}>{msg.consent}</p>
+    </div>
+    <div class="cf-turnstile min-h-[65px]" data-sitekey={sitekey} data-language={locale} data-theme="light" data-size="flexible"></div>
+    <div class="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+      <button type="button" data-prev class="btn btn-secondary hidden w-full sm:w-auto [.js_&]:inline-flex">{s.prev}</button>
+      <button type="submit" data-submit data-label={s.submit} data-sending={s.sending} class="btn btn-primary w-full text-lg sm:w-auto sm:min-w-56 disabled:cursor-wait disabled:opacity-70">{s.submit}</button>
+    </div>
+    <p class="flex items-center gap-2 text-sm text-mist">
+      <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      {s.secure}
+    </p>
+  </fieldset>
+</form>
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-lead-form]');
+  if (form) {
+    form.noValidate = true;
+    const steps = [...form.querySelectorAll<HTMLFieldSetElement>('fieldset[data-step]')];
+    const progress = [...form.querySelectorAll<HTMLElement>('[data-progress]')];
+    const banner = form.querySelector<HTMLElement>('[data-form-banner]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    let current = 0;
+
+    const show = (i: number, focus = true) => {
+      current = i;
+      steps.forEach((fs, n) => (fs.hidden = n !== i));
+      progress.forEach((p, n) => (p.dataset.state = n < i ? 'done' : n === i ? 'current' : 'todo'));
+      if (focus) {
+        steps[i].querySelector<HTMLElement>('input:not([type=hidden]), select, textarea')?.focus({ preventScroll: true });
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    const fieldError = (name: string, text?: string) => {
+      const el = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+      const controls = form.querySelectorAll<HTMLElement>(`[name="${name}"]`);
+      if (!el) return;
+      if (text !== undefined) el.textContent = text;
+      el.hidden = text === undefined;
+      controls.forEach((c) => (text !== undefined ? c.setAttribute('aria-invalid', 'true') : c.removeAttribute('aria-invalid')));
+    };
+    const clearErrors = (scope: ParentNode) =>
+      scope.querySelectorAll<HTMLElement>('[data-error-for]').forEach((el) => fieldError(el.dataset.errorFor!));
+
+    // Native constraint check per step, shown with our own localized messages.
+    const validateStep = (i: number) => {
+      const fs = steps[i];
+      clearErrors(fs);
+      let first: HTMLElement | null = null;
+      const seen = new Set<string>();
+      for (const el of fs.querySelectorAll<HTMLInputElement>('input[name], select[name], textarea[name]')) {
+        if (seen.has(el.name) || el.name === 'website') continue;
+        seen.add(el.name);
+        if (!el.checkValidity()) {
+          const errEl = form.querySelector<HTMLElement>(`[data-error-for="${el.name}"]`);
+          fieldError(el.name, errEl?.textContent ?? '');
+          first ??= el;
+        }
+      }
+      first?.focus();
+      return !first;
+    };
+
+    form.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', () => validateStep(current) && show(current + 1)));
+    form.querySelectorAll('[data-prev]').forEach((b) => b.addEventListener('click', () => show(current - 1)));
+    form.addEventListener('input', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.name && t.getAttribute('aria-invalid') && t.checkValidity()) fieldError(t.name);
+    });
+
+    const setBanner = (text: string) => (banner.textContent = text);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setBanner('');
+      if (!validateStep(current)) return;
+      submit.disabled = true;
+      submit.textContent = submit.dataset.sending!;
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; ref?: string; errors?: Record<string, string> };
+        if (res.ok && data.ok && data.ref) {
+          location.assign(`${form.dataset.thanks}?ref=${encodeURIComponent(data.ref)}`);
+          return;
+        }
+        const errors = data.errors ?? {};
+        if (errors.form) setBanner(errors.form);
+        else setBanner(res.status === 422 ? banner.dataset.msgInvalid! : banner.dataset.msgServer!);
+        const fieldNames = Object.keys(errors).filter((k) => k !== 'form');
+        fieldNames.forEach((k) => fieldError(k, errors[k]));
+        const firstStep = steps.findIndex((fs) => fieldNames.some((k) => fs.querySelector(`[name="${k}"]`)));
+        if (firstStep >= 0 && firstStep !== current) show(firstStep, false);
+        (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+      } catch {
+        setBanner(banner.dataset.msgNetwork!);
+      } finally {
+        submit.disabled = false;
+        submit.textContent = submit.dataset.label!;
+      }
+    });
+
+    // Server-rendered errors (no-JS round trip) open the first step that has one.
+    const flagged = [...form.querySelectorAll<HTMLElement>('[data-error-for]:not([hidden])')];
+    const startStep = flagged.length ? steps.findIndex((fs) => fs.contains(flagged[0])) : 0;
+    show(Math.max(0, startStep), false);
+  }
+</script>

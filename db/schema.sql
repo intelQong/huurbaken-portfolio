@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS leads (
   contact_moment TEXT NOT NULL,
   message TEXT,
   consent_at TEXT NOT NULL,
-  user_agent TEXT
+  user_agent TEXT,
+  verified INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS leads_created_at ON leads (created_at DESC);

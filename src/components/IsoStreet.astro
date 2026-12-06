@@ -1,0 +1,218 @@
+---
+// Interactive isometric Dutch street, generated at build time from simple 3D boxes.
+// Each building is a keyboard-focusable button; picking one tells the mini-form its type.
+import type { Locale } from '../i18n/routes';
+
+interface Props { locale: Locale; class?: string }
+const { locale, class: cls = '' } = Astro.props;
+
+const U = 17; // px per unit
+const C = Math.cos(Math.PI / 6);
+const P = (x: number, y: number, z: number): [number, number] => [(x - y) * C * U, (x + y) * 0.5 * U - z * U];
+const poly = (pts: [number, number, number][]) => pts.map((p) => P(...p).map((n) => n.toFixed(1)).join(',')).join(' ');
+
+type Roof = 'gable' | 'flat' | 'step';
+type Spec = {
+  type: 'house' | 'mixed' | 'building' | 'apartment' | 'portfolio';
+  x: number; w: number; h: number; roof: Roof; rh?: number;
+  front: string; side: string; roofC: string; floors: number; cols: number; shop?: boolean;
+};
+const D = 5; // depth of every block
+
+const specs: Spec[] = [
+  { type: 'house', x: 0, w: 4, h: 6, roof: 'gable', rh: 3, front: '#B4552F', side: '#8E3F22', roofC: '#3B2A24', floors: 2, cols: 2 },
+  { type: 'mixed', x: 4.4, w: 5, h: 8.5, roof: 'step', rh: 3, front: '#E3D5BC', side: '#C4B395', roofC: '#3B2A24', floors: 3, cols: 3, shop: true },
+  { type: 'building', x: 9.8, w: 8, h: 13, roof: 'flat', front: '#2C5449', side: '#1F3D36', roofC: '#183129', floors: 5, cols: 5 },
+  { type: 'apartment', x: 18.2, w: 6, h: 9, roof: 'flat', front: '#C9784E', side: '#A15A35', roofC: '#4A342A', floors: 3, cols: 4 },
+  { type: 'portfolio', x: 24.6, w: 3.2, h: 5.5, roof: 'gable', rh: 2.6, front: '#9A4A2C', side: '#763620', roofC: '#3B2A24', floors: 2, cols: 1 },
+  { type: 'portfolio', x: 28.1, w: 3.2, h: 5.5, roof: 'gable', rh: 2.6, front: '#B66440', side: '#8C4A2C', roofC: '#3B2A24', floors: 2, cols: 1 },
+];
+
+const labels = {
+  nl: {
+    house: ['Eengezinswoning', '1 huurwoning'],
+    mixed: ['Wonen boven winkel', 'winkel met 3 woningen'],
+    building: ['Appartementengebouw', '20 huurwoningen'],
+    apartment: ['Portiekflat', '12 appartementen'],
+    portfolio: ['Portefeuille', 'meerdere panden in één keer'],
+    stay: 'Huurders blijven wonen.',
+    hint: 'Kies een pand om te starten',
+    title: 'Een Nederlandse straat met verschillende huurpanden. Kies een pand om uw aanvraag te beginnen.',
+  },
+  en: {
+    house: ['Single-family home', '1 rental home'],
+    mixed: ['Homes above a shop', 'a shop with 3 flats'],
+    building: ['Apartment building', '20 rental homes'],
+    apartment: ['Walk-up block', '12 apartments'],
+    portfolio: ['Portfolio', 'several properties at once'],
+    stay: 'Tenants stay.',
+    hint: 'Pick a property to start',
+    title: 'A Dutch street with different rental properties. Pick one to start your request.',
+  },
+}[locale];
+
+// Deterministic "lit window" pattern.
+const lit = (i: number, f: number, c: number) => ((i * 7 + f * 3 + c * 5) % 4 === 0);
+
+function building(s: Spec, i: number) {
+  const { x, w, h } = s;
+  const x1 = x + w;
+  const rh = s.rh ?? 0;
+  const parts: { d?: string; pts?: string; fill: string; cls?: string }[] = [];
+  // right side face (x = x1), visible
+  parts.push({ pts: poly([[x1, 0, 0], [x1, D, 0], [x1, D, h], [x1, 0, h]]), fill: s.side });
+  // front face (y = D)
+  parts.push({ pts: poly([[x, D, 0], [x1, D, 0], [x1, D, h], [x, D, h]]), fill: s.front });
+  const xm = x + w / 2;
+  if (s.roof === 'flat') {
+    parts.push({ pts: poly([[x, 0, h], [x1, 0, h], [x1, D, h], [x, D, h]]), fill: s.roofC });
+    // parapet line
+    parts.push({ pts: poly([[x, D, h], [x1, D, h], [x1, D, h - 0.35], [x, D, h - 0.35]]), fill: 'rgb(0 0 0 / 0.18)' });
+  } else if (s.roof === 'gable') {
+    parts.push({ pts: poly([[x, 0, h], [xm, 0, h + rh], [xm, D, h + rh], [x, D, h]]), fill: s.roofC });
+    parts.push({ pts: poly([[xm, 0, h + rh], [x1, 0, h], [x1, D, h], [xm, D, h + rh]]), fill: '#55403A' });
+    parts.push({ pts: poly([[x, D, h], [x1, D, h], [xm, D, h + rh]]), fill: s.front });
+  } else {
+    // stepped gable: flat roof behind, stepped facade in front
+    parts.push({ pts: poly([[x, 0, h], [x1, 0, h], [x1, D - 0.3, h], [x, D - 0.3, h]]), fill: s.roofC });
+    const st = w / 5;
+    const steps: [number, number, number][] = [
+      [x, D, h], [x + st, D, h], [x + st, D, h + rh / 3], [x + 2 * st, D, h + rh / 3], [x + 2 * st, D, h + rh],
+      [x + 3 * st, D, h + rh], [x + 3 * st, D, h + rh / 3], [x + 4 * st, D, h + rh / 3], [x + 4 * st, D, h], [x1, D, h],
+    ];
+    parts.push({ pts: poly(steps), fill: s.front });
+  }
+
+  // windows on the front face
+  const wins: { pts: string; lit: boolean }[] = [];
+  const base = s.shop ? 2.6 : 0.9;
+  const usable = h - base - 0.6;
+  const fh = usable / s.floors;
+  const cw = w / s.cols;
+  for (let f = 0; f < s.floors; f++) {
+    for (let c = 0; c < s.cols; c++) {
+      const wx0 = x + c * cw + cw * 0.25;
+      const wx1 = x + (c + 1) * cw - cw * 0.25;
+      const z0 = base + f * fh + fh * 0.18;
+      const z1 = base + (f + 1) * fh - fh * 0.12;
+      wins.push({ pts: poly([[wx0, D, z0], [wx1, D, z0], [wx1, D, z1], [wx0, D, z1]]), lit: lit(i, f, c) });
+    }
+  }
+  // door or shop window on the ground floor
+  const ground: string[] = [];
+  if (s.shop) {
+    ground.push(poly([[x + 0.4, D, 0.3], [x1 - 1.6, D, 0.3], [x1 - 1.6, D, 2.2], [x + 0.4, D, 2.2]]));
+  }
+  const dx = s.shop ? x1 - 1.2 : xm - 0.45;
+  const door = poly([[dx, D, 0], [dx + 0.9, D, 0], [dx + 0.9, D, 1.9], [dx, D, 1.9]]);
+
+  // beacon above the top of the facade
+  const top = s.roof === 'flat' ? h : h + rh;
+  const [bx, by] = P(s.roof === 'flat' ? x + w * 0.8 : xm, D, top + 1.1);
+  return { parts, wins, ground, door, beacon: { cx: bx, cy: by } };
+}
+
+const blocks = specs.map((s, i) => ({ s, i, ...building(s, i) }));
+
+// ground: pavement and road along the facades
+const ground = poly([[-1.5, -1, 0], [33, -1, 0], [33, D + 2, 0], [-1.5, D + 2, 0]]);
+const road = poly([[-1.5, D + 2, 0], [33, D + 2, 0], [33, D + 6.5, 0], [-1.5, D + 6.5, 0]]);
+const curb = poly([[-1.5, D + 2, 0], [33, D + 2, 0], [33, D + 2, -0.35], [-1.5, D + 2, -0.35]]);
+const dashes = Array.from({ length: 11 }, (_, k) => {
+  const x0 = -0.5 + k * 3.2;
+  return poly([[x0, D + 4.15, 0], [x0 + 1.6, D + 4.15, 0], [x0 + 1.6, D + 4.35, 0], [x0, D + 4.35, 0]]);
+});
+const trees = [3.2, 15.5, 23.5, 31.8].map((tx) => {
+  const [x0, y0] = P(tx, D + 1.3, 0);
+  return { x0, y0 };
+});
+
+// view box from every projected point
+const all = [ground, road, ...blocks.flatMap((b) => b.parts.map((p) => p.pts!))].join(' ').split(/[ ,]/).map(Number);
+const xs = all.filter((_, k) => k % 2 === 0);
+const ys = all.filter((_, k) => k % 2 === 1);
+const pad = 14;
+const minX = Math.min(...xs) - pad, maxX = Math.max(...xs) + pad;
+const minY = Math.min(...ys) - 40, maxY = Math.max(...ys) + pad;
+const vb = `${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${(maxY - minY).toFixed(0)}`;
+---
+<figure class:list={['iso-street relative', cls]} data-iso-street>
+  <svg viewBox={vb} class="h-auto w-full overflow-visible" role="group" aria-label={labels.title}>
+    <polygon points={ground} fill="#DCD6C8" />
+    <polygon points={curb} fill="#BDB5A3" />
+    <polygon points={road} fill="#5E6B66" />
+    {dashes.map((d) => <polygon points={d} fill="#F3F4EF" opacity="0.7" />)}
+    {blocks.map((b) => {
+      const [name, units] = labels[b.s.type];
+      return (
+        <g
+          class="bldg"
+          role="button"
+          tabindex="0"
+          data-type={b.s.type}
+          data-label={`${name}, ${units}. ${labels.stay}`}
+          aria-label={`${name}, ${units}. ${labels.stay}`}
+        >
+          <g class="bldg-body">
+            {b.parts.map((p) => <polygon points={p.pts} fill={p.fill} />)}
+            {b.ground.map((g) => <polygon points={g} class="win" fill="#F2C27A" />)}
+            {b.wins.map((w) => <polygon points={w.pts} class:list={['win', w.lit && 'win-lit']} />)}
+            <polygon points={b.door} fill="#1F3D36" />
+            <circle class="beacon-glow" cx={b.beacon.cx} cy={b.beacon.cy} r="16" />
+            <circle class="beacon" cx={b.beacon.cx} cy={b.beacon.cy} r="5.5" />
+          </g>
+        </g>
+      );
+    })}
+    {trees.map((t) => (
+      <g aria-hidden="true">
+        <rect x={t.x0 - 2} y={t.y0 - 26} width="4" height="26" rx="2" fill="#4A3B33" />
+        <circle cx={t.x0} cy={t.y0 - 38} r="17" fill="#3F6B4F" />
+        <circle cx={t.x0 - 7} cy={t.y0 - 44} r="9" fill="#4F7E5E" />
+      </g>
+    ))}
+  </svg>
+  <figcaption class="pointer-events-none mt-3 flex min-h-12 items-center justify-center gap-2.5 text-center text-[0.95rem] font-medium text-papier/90" aria-live="polite">
+    <span class="beacon-dot"></span><span data-iso-caption data-default={labels.hint}>{labels.hint}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .bldg { cursor: pointer; outline: none; }
+  .bldg-body { transition: transform 0.35s var(--ease-out-soft); }
+  .win { fill: #1a2b27; transition: fill 0.3s ease; }
+  .win-lit { fill: #f2c27a; }
+  .beacon { fill: #c2562f; transition: fill 0.3s ease; }
+  .beacon-glow { fill: #f2a35e; opacity: 0; transition: opacity 0.35s ease; }
+  .bldg:is(:hover, :focus-visible, [aria-pressed='true']) .bldg-body { transform: translateY(-9px); }
+  .bldg:is(:hover, :focus-visible, [aria-pressed='true']) .win { fill: #f2c27a; }
+  .bldg:is(:hover, :focus-visible, [aria-pressed='true']) .beacon { fill: #ffb070; }
+  .bldg:is(:hover, :focus-visible, [aria-pressed='true']) .beacon-glow { opacity: 0.45; }
+  .bldg:focus-visible .bldg-body { filter: drop-shadow(0 0 0.5px #fff) drop-shadow(0 0 3px #e0703f); }
+  @media (prefers-reduced-motion: reduce) {
+    .bldg:is(:hover, :focus-visible, [aria-pressed='true']) .bldg-body { transform: none; }
+  }
+</style>
+
+<script>
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-iso-street]')) {
+    const caption = fig.querySelector<HTMLElement>('[data-iso-caption]')!;
+    const bldgs = [...fig.querySelectorAll<SVGGElement>('.bldg')];
+    const say = (el: Element | null) => (caption.textContent = el?.getAttribute('data-label') ?? caption.dataset.default!);
+    const pick = (el: SVGGElement) => {
+      bldgs.forEach((b) => b.setAttribute('aria-pressed', String(b === el)));
+      say(el);
+      el.dispatchEvent(new CustomEvent('hb:select-type', { detail: el.dataset.type, bubbles: true }));
+    };
+    for (const b of bldgs) {
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('mouseenter', () => say(b));
+      b.addEventListener('focus', () => say(b));
+      b.addEventListener('mouseleave', () => say(fig.querySelector('.bldg[aria-pressed=true]')));
+      b.addEventListener('click', () => pick(b));
+      b.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(b); }
+      });
+    }
+  }
+</script>

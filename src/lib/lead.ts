@@ -24,7 +24,7 @@ export type Lead = {
 export type LeadErrors = Partial<Record<keyof Lead | 'consent', string>>;
 export type LeadResult = { ok: true; data: Lead } | { ok: false; errors: LeadErrors };
 
-const MSG: Record<Locale, Record<keyof LeadErrors, string>> = {
+export const LEAD_MESSAGES: Record<Locale, Record<keyof LeadErrors, string>> = {
   nl: {
     postcode: 'Vul een geldige Nederlandse postcode in, bijvoorbeeld 3511 AW.',
     house_number: 'Vul een huisnummer in, eventueel met toevoeging.',
@@ -62,7 +62,7 @@ const oneOf = <T extends readonly string[]>(list: T, v: string): v is T[number] 
 export function validateLead(input: Record<string, string | undefined>, locale: Locale): LeadResult {
   const get = (k: string) => (input[k] ?? '').trim();
   const errors: LeadErrors = {};
-  const m = MSG[locale];
+  const m = LEAD_MESSAGES[locale];
 
   const pc = get('postcode').replace(/\s+/g, '').toUpperCase();
   if (!/^[1-9]\d{3}[A-Z]{2}$/.test(pc)) errors.postcode = m.postcode;

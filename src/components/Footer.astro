@@ -22,15 +22,15 @@ const help = [
       <a href={path('sell', locale)} class="btn btn-primary self-start">{s.cta}</a>
     </div>
     <nav aria-label={s.footer.company}>
-      <h2 class="mb-4 font-sans text-sm font-semibold uppercase tracking-[0.14em] text-papier/60">{s.footer.company}</h2>
+      <h2 class="mb-4 font-sans text-base font-semibold text-papier">{s.footer.company}</h2>
       <ul class="flex flex-col">{company.map((l) => <li><a href={l.href} class="inline-flex min-h-11 items-center hover:text-white">{l.label}</a></li>)}</ul>
     </nav>
     <nav aria-label={s.footer.help}>
-      <h2 class="mb-4 font-sans text-sm font-semibold uppercase tracking-[0.14em] text-papier/60">{s.footer.help}</h2>
+      <h2 class="mb-4 font-sans text-base font-semibold text-papier">{s.footer.help}</h2>
       <ul class="flex flex-col">{help.map((l) => <li><a href={l.href} class="inline-flex min-h-11 items-center hover:text-white">{l.label}</a></li>)}</ul>
     </nav>
     <div>
-      <h2 class="mb-4 font-sans text-sm font-semibold uppercase tracking-[0.14em] text-papier/60">{s.footer.contactHeading}</h2>
+      <h2 class="mb-4 font-sans text-base font-semibold text-papier">{s.footer.contactHeading}</h2>
       <address class="flex flex-col gap-1 not-italic">
         {s.address.map((line) => <span>{line}</span>)}
         <a href={`tel:${s.phone.replace(/\s/g, '')}`} class="inline-flex min-h-11 items-center hover:text-white">{s.phone}</a>

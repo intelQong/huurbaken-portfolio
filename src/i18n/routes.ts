@@ -3,15 +3,15 @@ export type Locale = (typeof locales)[number];
 
 export const routes = {
   home: { nl: '/nl/', en: '/en/' },
-  how: { nl: '/nl/hoe-het-werkt', en: '/en/how-it-works' },
-  buy: { nl: '/nl/wat-wij-kopen', en: '/en/what-we-buy' },
-  about: { nl: '/nl/over-ons', en: '/en/about' },
-  faq: { nl: '/nl/veelgestelde-vragen', en: '/en/faq' },
-  sell: { nl: '/nl/verkopen', en: '/en/sell' },
-  thanks: { nl: '/nl/bedankt', en: '/en/thank-you' },
-  contact: { nl: '/nl/contact', en: '/en/contact' },
-  privacy: { nl: '/nl/privacy', en: '/en/privacy' },
-  brand: { nl: '/nl/merk', en: '/en/brand' },
+  how: { nl: '/nl/hoe-het-werkt/', en: '/en/how-it-works/' },
+  buy: { nl: '/nl/wat-wij-kopen/', en: '/en/what-we-buy/' },
+  about: { nl: '/nl/over-ons/', en: '/en/about/' },
+  faq: { nl: '/nl/veelgestelde-vragen/', en: '/en/faq/' },
+  sell: { nl: '/nl/verkopen/', en: '/en/sell/' },
+  thanks: { nl: '/nl/bedankt/', en: '/en/thank-you/' },
+  contact: { nl: '/nl/contact/', en: '/en/contact/' },
+  privacy: { nl: '/nl/privacy/', en: '/en/privacy/' },
+  brand: { nl: '/nl/merk/', en: '/en/brand/' },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type RouteKey = keyof typeof routes;

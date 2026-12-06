@@ -1,0 +1,43 @@
+---
+import { path, type Locale } from '../i18n/routes';
+import { sell } from '../i18n/pages/sell';
+import { PROPERTY_TYPES } from '../lib/lead';
+interface Props { locale: Locale; class?: string }
+const { locale, class: cls = '' } = Astro.props;
+const s = sell[locale];
+const L = locale === 'nl'
+  ? { title: 'Wat is uw pand waard voor ons?', no: 'Nr.', go: 'Start aanvraag', note: 'Vrijblijvend. U hoort binnen één werkdag van ons.' }
+  : { title: 'What is your property worth to us?', no: 'No.', go: 'Start request', note: 'No obligation. You hear from us within one working day.' };
+const field = 'block w-full min-h-12 rounded-xl border border-zand bg-white px-4 text-base text-inkt focus:border-polder focus:outline-none focus:ring-2 focus:ring-polder/20';
+---
+<form data-mini-form method="get" action={path('sell', locale)} class:list={['rounded-2xl bg-white/95 p-4 shadow-[0_20px_50px_-28px_rgb(31_61_54/0.45)] ring-1 ring-zand sm:p-5', cls]}>
+  <p class="mb-3 font-display text-lg font-semibold text-polder">{L.title}</p>
+  <div class="grid grid-cols-[1fr_5.5rem] gap-3 sm:grid-cols-[1fr_5.5rem_1.3fr]">
+    <div>
+      <label for="mf-postcode" class="mb-1 block text-sm font-semibold">{s.fields.postcode}</label>
+      <input id="mf-postcode" name="postcode" class:list={[field, 'uppercase placeholder:normal-case']} required autocomplete="postal-code" maxlength="7" placeholder="3511 AW" />
+    </div>
+    <div>
+      <label for="mf-house" class="mb-1 block text-sm font-semibold">{L.no}</label>
+      <input id="mf-house" name="house_number" class={field} required maxlength="12" autocomplete="address-line2" />
+    </div>
+    <div class="col-span-2 sm:col-span-1">
+      <label for="mf-type" class="mb-1 block text-sm font-semibold">{s.fields.property_type}</label>
+      <select id="mf-type" name="property_type" class:list={[field, 'appearance-none bg-[url(/icons/chevron.svg)] bg-[length:1.1rem] bg-[position:right_1rem_center] bg-no-repeat pr-10']}>
+        {PROPERTY_TYPES.map((v) => <option value={v}>{s.options.property_type[v]}</option>)}
+      </select>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary mt-4 w-full text-lg">{L.go}</button>
+  <p class="mt-3 text-center text-sm text-mist">{L.note}</p>
+</form>
+<script>
+  // A building picked in the interactive street sets the type and moves focus to the postcode.
+  document.addEventListener('hb:select-type', (e) => {
+    const form = document.querySelector<HTMLFormElement>('form[data-mini-form]');
+    const sel = form?.querySelector<HTMLSelectElement>('select[name=property_type]');
+    if (!form || !sel) return;
+    sel.value = (e as CustomEvent<string>).detail;
+    form.querySelector<HTMLInputElement>('input[name=postcode]')?.focus();
+  });
+</script>

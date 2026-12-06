@@ -34,18 +34,18 @@ async function verifyTurnstile(secret: string, token: string, ip: string | null)
   }
 }
 
-async function insertLead(db: D1Database, lead: Lead, locale: Locale, ua: string | null): Promise<string> {
+async function insertLead(db: D1Database, lead: Lead, locale: Locale, ua: string | null, verified: boolean): Promise<string> {
   for (let attempt = 0; ; attempt++) {
     const ref = makeRef();
     try {
       await db
         .prepare(
           `INSERT INTO leads (ref, locale, postcode, house_number, property_type, units, rental_status, value_range,
-            name, email, phone, role, contact_moment, message, consent_at, user_agent)
-           VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16)`,
+            name, email, phone, role, contact_moment, message, consent_at, user_agent, verified)
+           VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17)`,
         )
         .bind(ref, locale, lead.postcode, lead.house_number, lead.property_type, lead.units, lead.rental_status, lead.value_range,
-          lead.name, lead.email, lead.phone, lead.role, lead.contact_moment, lead.message, new Date().toISOString(), ua?.slice(0, 300) ?? null)
+          lead.name, lead.email, lead.phone, lead.role, lead.contact_moment, lead.message, new Date().toISOString(), ua?.slice(0, 300) ?? null, verified ? 1 : 0)
         .run();
       return ref;
     } catch (e) {
@@ -86,15 +86,18 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       : back({ invalid: Object.keys(result.errors).join(',') });
   }
 
-  const human = await verifyTurnstile(env.TURNSTILE_SECRET, input['cf-turnstile-response'] ?? '', request.headers.get('CF-Connecting-IP'));
-  if (!human) {
+  // Turnstile needs JavaScript. A submission without any token (the no-JS form) is still
+  // accepted, but stored as unverified so it can be filtered; a token that fails is rejected.
+  const token = input['cf-turnstile-response'] ?? '';
+  const human = token ? await verifyTurnstile(env.TURNSTILE_SECRET, token, request.headers.get('CF-Connecting-IP')) : false;
+  if (token && !human) {
     return wantsJson
       ? Response.json({ ok: false, errors: { form: FORM_ERROR[locale].turnstile } }, { status: 403 })
       : back({ reason: 'turnstile' });
   }
 
   try {
-    const ref = await insertLead(env.DB, result.data, locale, request.headers.get('User-Agent'));
+    const ref = await insertLead(env.DB, result.data, locale, request.headers.get('User-Agent'), human);
     return success(ref);
   } catch (e) {
     console.error('lead insert failed', e);
