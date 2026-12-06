@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 test('brand page lists every colour token and serves the logo files', async ({ page, request }) => {
   await page.goto('/en/brand/');
   const css = readFileSync('src/styles/global.css', 'utf8');
-  for (const name of ['polder', 'polder-700', 'baksteen', 'baksteen-600', 'zand', 'papier', 'inkt', 'mist']) {
+  for (const name of ['polder', 'polder-700', 'baksteen', 'lantaarn', 'zand', 'papier', 'inkt', 'mist']) {
     const hex = new RegExp(`--color-${name}:\\s*(#[0-9a-f]{6})`, 'i').exec(css)![1].toUpperCase();
     await expect(page.locator(`[data-swatch="${hex}"]`)).toBeVisible();
   }

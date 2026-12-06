@@ -26,6 +26,7 @@ describe('brand colour contrast (WCAG AA)', () => {
   const papier = token('papier'), polder = token('polder'), inkt = token('inkt'), mist = token('mist');
   const zand = token('zand'), zand50 = token('zand-50'), baksteen = token('baksteen'), baksteen600 = token('baksteen-600');
   const polder900 = token('polder-900');
+  const lantaarn = token('lantaarn');
 
   it.each([
     ['inkt on papier', inkt, papier],
@@ -33,7 +34,9 @@ describe('brand colour contrast (WCAG AA)', () => {
     ['mist on zand-50', mist, zand50],
     ['inkt on zand', inkt, zand],
     ['papier on polder', papier, polder],
-    ['white on baksteen-600 (buttons)', '#ffffff', baksteen600],
+    ['papier on polder (primary button)', papier, polder],
+    ['inkt on lantaarn (button on dark)', inkt, lantaarn],
+    ['lantaarn button on polder (shape vs surface, ≥3 enough but held to 4.5)', lantaarn, polder],
     ['polder on white (form card)', polder, '#ffffff'],
     ['papier 75% on polder', mix(papier, polder, 0.75), polder],
     ['papier 60% on polder-900 (footer small print)', mix(papier, polder900, 0.6), polder900],

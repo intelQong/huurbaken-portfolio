@@ -10,8 +10,9 @@
   --color-baksteen: #c2562f;
   --color-baksteen-600: #a8461f;
   --color-baksteen-300: #e0703f;
+  --color-lantaarn: #f2c27a;
   --color-zand: #e7dcc8;
-  --color-zand-50: #f1e9dc;
+  --color-zand-50: #e6ebe5;
   --color-papier: #f3f4ef;
   --color-inkt: #16211e;
   --color-mist: #5e6b66;
@@ -67,7 +68,10 @@
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 font-semibold transition-[background-color,box-shadow,transform] duration-200;
   }
   .btn:active { transform: translateY(1px); }
-  .btn-primary { @apply bg-baksteen-600 text-white hover:bg-[#8f3b19]; }
+  /* Primary action: polder green on light surfaces, lantern yellow on dark ones. */
+  .btn-primary { @apply bg-polder text-papier hover:bg-polder-700; }
+  :is(.bg-polder, .bg-polder-900, dialog) .btn-primary { @apply bg-lantaarn text-inkt hover:bg-[#f6d59f]; }
+  :is(.bg-polder, .bg-polder-900) :is(.bg-white, [data-mini-form]) .btn-primary { @apply bg-polder text-papier hover:bg-polder-700; }
   .btn-secondary { @apply text-polder ring-[1.5px] ring-polder ring-inset hover:bg-polder hover:text-papier; }
   .btn-light { @apply bg-papier text-polder hover:bg-white; }
   .beacon-dot { @apply inline-block size-2.5 shrink-0 rotate-45 rounded-[1px] bg-baksteen; }

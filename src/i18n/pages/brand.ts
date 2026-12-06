@@ -1,10 +1,10 @@
 import type { Locale } from '../routes';
 
 export const COLORS = [
-  { token: 'polder', hex: '#1F3D36', rgb: '31 61 54', role: { nl: 'Primair. Koppen, header, footer, vlakken.', en: 'Primary. Headings, header, footer, surfaces.' } },
+  { token: 'polder', hex: '#1F3D36', rgb: '31 61 54', role: { nl: 'Primair. Koppen, knoppen, header, footer.', en: 'Primary. Headings, buttons, header, footer.' } },
   { token: 'polder-700', hex: '#2C5449', rgb: '44 84 73', role: { nl: 'Secundaire vlakken en hover.', en: 'Secondary surfaces and hover.' } },
-  { token: 'baksteen', hex: '#C2562F', rgb: '194 86 47', role: { nl: 'Het baken: logo-stip, accenten, grote tekst.', en: 'The beacon: logo dot, accents, large text.' } },
-  { token: 'baksteen-600', hex: '#A8461F', rgb: '168 70 31', role: { nl: 'Knoppen met witte tekst.', en: 'Buttons with white text.' } },
+  { token: 'baksteen', hex: '#C2562F', rgb: '194 86 47', role: { nl: 'Het baken: het topteken in het logo en kleine accenten.', en: 'The beacon: the logo topmark and small accents.' } },
+  { token: 'lantaarn', hex: '#F2C27A', rgb: '242 194 122', role: { nl: 'Het licht in de ramen: knoppen op donkergroen.', en: 'The light in the windows: buttons on dark green.' } },
   { token: 'zand', hex: '#E7DCC8', rgb: '231 220 200', role: { nl: 'Lijnen, randen, warme vlakken.', en: 'Rules, borders, warm surfaces.' } },
   { token: 'papier', hex: '#F3F4EF', rgb: '243 244 239', role: { nl: 'Achtergrond: koel kalkwit.', en: 'Background: cool lime-wash white.' } },
   { token: 'inkt', hex: '#16211E', rgb: '22 33 30', role: { nl: 'Lopende tekst.', en: 'Body text.' } },
