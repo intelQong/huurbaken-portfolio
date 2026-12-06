@@ -10,8 +10,8 @@ const s = info[locale].contact;
 const u = t(locale);
 const tel = `tel:${u.phone.replace(/\s/g, '')}`;
 const jsonLd = {
-  '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: 'Huurbaken', url: 'https://huurbaken.pages.dev/',
-  logo: 'https://huurbaken.pages.dev/brand/huurbaken-logo.svg', telephone: u.phone, email: u.email,
+  '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: 'Huurbaken', url: 'https://huurbaken-nl.pages.dev/',
+  logo: 'https://huurbaken-nl.pages.dev/brand/huurbaken-logo.svg', telephone: u.phone, email: u.email,
   address: { '@type': 'PostalAddress', streetAddress: 'Oudegracht 120', postalCode: '3511 AW', addressLocality: 'Utrecht', addressCountry: 'NL' },
   parentOrganization: { '@type': 'Organization', name: 'Huurbaken Holding GmbH', address: { '@type': 'PostalAddress', addressLocality: 'Düsseldorf', addressCountry: 'DE' } },
 };

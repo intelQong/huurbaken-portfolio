@@ -22,7 +22,7 @@ test('brand page lists every colour token and serves the logo files', async ({ p
 
 import { alternate, locales, routes, type RouteKey } from '../../src/i18n/routes';
 
-const SITE = 'https://huurbaken.pages.dev';
+const SITE = 'https://huurbaken-nl.pages.dev';
 
 for (const key of Object.keys(routes) as RouteKey[]) {
   for (const locale of locales) {

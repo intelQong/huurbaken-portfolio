@@ -1,6 +1,6 @@
 # Huurbaken brand guidelines
 
-The live version, with logo downloads, is at [/en/brand/](https://huurbaken.pages.dev/en/brand/) (Dutch: [/nl/merk/](https://huurbaken.pages.dev/nl/merk/)).
+The live version, with logo downloads, is at [/en/brand/](https://huurbaken-nl.pages.dev/en/brand/) (Dutch: [/nl/merk/](https://huurbaken-nl.pages.dev/nl/merk/)).
 
 *Huurbaken* is Dutch for "rent beacon" (*huur* means rent, *baken* means beacon): a fixed point for owners who want to sell a rented property. The brand is calm, Dutch and dependable. It is one warm light above two dark green gables.
 
