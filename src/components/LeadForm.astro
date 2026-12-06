@@ -181,12 +181,23 @@ const steps = s.steps.length;
     </p>
   </fieldset>
 </form>
-<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 <script>
   const form = document.querySelector<HTMLFormElement>('form[data-lead-form]');
   if (form) {
     form.noValidate = true;
+    // Load Turnstile only once someone starts on the form, so it doesn't block first render.
+    let turnstileLoading = false;
+    const loadTurnstile = () => {
+      if (turnstileLoading) return;
+      turnstileLoading = true;
+      const sc = document.createElement('script');
+      sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+      sc.async = true;
+      document.head.append(sc);
+    };
+    form.addEventListener('focusin', loadTurnstile, { once: true });
+    form.addEventListener('pointerdown', loadTurnstile, { once: true });
     const steps = [...form.querySelectorAll<HTMLFieldSetElement>('fieldset[data-step]')];
     const progress = [...form.querySelectorAll<HTMLElement>('[data-progress]')];
     const banner = form.querySelector<HTMLElement>('[data-form-banner]')!;
@@ -248,6 +259,7 @@ const steps = s.steps.length;
       if (!validateStep(current)) return;
       submit.disabled = true;
       submit.textContent = submit.dataset.sending!;
+      loadTurnstile();
       // Turnstile may still be working in the background; wait briefly for its token.
       const tokenField = () => form.querySelector<HTMLInputElement>('[name="cf-turnstile-response"]');
       for (let i = 0; i < 40 && !tokenField()?.value; i++) await new Promise((r) => setTimeout(r, 200));
