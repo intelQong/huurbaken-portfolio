@@ -155,6 +155,13 @@ The site is built **mobile-first**. Base styles target phones, and layout is add
 - **Motion:** subtle reveal on scroll, using CSS and `IntersectionObserver` with no animation library, and full respect for `prefers-reduced-motion`.
 - **Trust elements:** key figures (fictional, for example "€140m acquired · 1,100+ homes · offer within 5 working days"), testimonials, a "tenants keep their contract" guarantee and a FAQ.
 
+## 9b. Interactive graphics (proposed, awaiting the user's choice)
+
+- **Recommended: A + timeline.** An interactive isometric SVG Dutch street in the hero (row houses, canal house, 1930s block, apartment building). On hover or tap a building lifts, its gable beacon lights up and a label appears (for example "Apartment building · 12 units · tenants stay"). Clicking it prefills the form's property type. It adds about 20 KB, keeps Lighthouse at 95+, works on touch and with the keyboard, and respects reduced motion.
+- **Plus:** a scroll-drawn "How it works" timeline built with SVG stroke animation.
+- **Alternative B:** a real 3D Three.js low-poly canal-house row, lazy-loaded with a poster fallback. It adds 150–250 KB and 3–5 hours of work. If chosen, it becomes a stretch goal after §11c step 5.
+- **Alternative C:** an interactive "indicative offer" range calculator, clearly labelled as illustrative.
+
 ## 10. Copy
 
 - Dutch is written as native Dutch. English is natural British/international English, not a literal translation. All strings and page content live in per-locale content files. Build-time type checks fail if a key is missing in either locale.
