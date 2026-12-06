@@ -6,8 +6,9 @@ const beacon = tone === 'dark' ? '#C2562F' : '#E0703F';
 ---
 <span class:list={['inline-flex items-center gap-2.5', cls]}>
   <svg class="size-9 shrink-0" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-    <path fill={body} fill-rule="evenodd" d="M16 8 L28 16 V29 H19 V23 H13 V29 H4 V16 Z M13 14 H19 V19.5 H13 Z" />
-    <circle cx="16" cy="4" r="2.4" fill={beacon} />
+    <path fill={body} d="M4 30 V13 L7.5 9.5 L11 13 V19 H21 V13 L24.5 9.5 L28 13 V30 H21 V23.5 H11 V30 Z" />
+    <rect x="14.8" y="8" width="2.4" height="11.5" fill={body} />
+    <path fill={beacon} d="M16 1 L19.4 4.4 L16 7.8 L12.6 4.4 Z" />
   </svg>
   {showWordmark && (
     <span class="font-display text-[1.55rem] font-semibold leading-none tracking-[-0.015em]" style={`color:${body}`}>Huurbaken</span>

@@ -6,11 +6,12 @@ import sharp from 'sharp';
 
 const C = { polder: '#1F3D36', baksteen: '#C2562F', beaconLight: '#E0703F', papier: '#F3F4EF' };
 
-// The mark on a 32-unit grid: a gable house whose window and door cut out an H,
-// with the beacon dot above the roof.
-const MARK_PATH = 'M16 8 L28 16 V29 H19 V23 H13 V29 H4 V16 Z M13 14 H19 V19.5 H13 Z';
+// The mark on a 32-unit grid: two gabled canal houses joined into an H, with a Dutch
+// sea beacon (baken) rising between them: a mast with a lit diamond topmark.
+const HOUSES = 'M4 30 V13 L7.5 9.5 L11 13 V19 H21 V13 L24.5 9.5 L28 13 V30 H21 V23.5 H11 V30 Z';
+const DIAMOND = 'M16 1 L19.4 4.4 L16 7.8 L12.6 4.4 Z';
 const mark = (body, beacon, tx = 0, ty = 0, s = 1) =>
-  `<g transform="translate(${tx} ${ty}) scale(${s})"><path fill="${body}" fill-rule="evenodd" d="${MARK_PATH}"/><circle cx="16" cy="4" r="2.4" fill="${beacon}"/></g>`;
+  `<g transform="translate(${tx} ${ty}) scale(${s})"><path fill="${body}" d="${HOUSES}"/><rect x="14.8" y="8" width="2.4" height="11.5" fill="${body}"/><path fill="${beacon}" d="${DIAMOND}"/></g>`;
 
 // Wordmark as outlines (no font dependency).
 const font = opentype.parse(readFileSync('node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff').buffer);
@@ -36,10 +37,10 @@ const wordPath = (fill, dx, dy) => {
 
 // Horizontal lockup: mark height ≈ 1.45 × cap height, baseline-aligned with the mark's base.
 function horizontal(body, beacon) {
-  const markScale = (capH * 1.45) / 25; // mark spans y=1.6..29 (≈27.4 units incl. beacon)
+  const markScale = (capH * 1.45) / 25; // mark spans y=1..30, baseline at the house bottom
   const markW = 32 * markScale;
   const gap = capH * 0.32;
-  const baseline = 29 * markScale;
+  const baseline = 30 * markScale;
   const w = markW + gap + wordW;
   const h = Math.max(32 * markScale, baseline + bb.y2);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="Huurbaken"><title>Huurbaken</title>${mark(body, beacon, 0, 0, markScale)}${wordPath(body, markW + gap, baseline)}</svg>\n`;

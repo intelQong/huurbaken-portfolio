@@ -36,6 +36,7 @@ const labels = {
     apartment: ['Portiekflat', '12 appartementen'],
     portfolio: ['Portefeuille', 'meerdere panden in één keer'],
     stay: 'Huurders blijven wonen.',
+    now: 'Nu in Utrecht',
     hint: 'Kies een pand om te starten',
     title: 'Een Nederlandse straat met verschillende huurpanden. Kies een pand om uw aanvraag te beginnen.',
   },
@@ -46,6 +47,7 @@ const labels = {
     apartment: ['Walk-up block', '12 apartments'],
     portfolio: ['Portfolio', 'several properties at once'],
     stay: 'Tenants stay.',
+    now: 'Now in Utrecht',
     hint: 'Pick a property to start',
     title: 'A Dutch street with different rental properties. Pick one to start your request.',
   },
@@ -53,6 +55,8 @@ const labels = {
 
 // Deterministic "lit window" pattern.
 const lit = (i: number, f: number, c: number) => ((i * 7 + f * 3 + c * 5) % 4 === 0);
+// Extra windows that only light up in the evening (see data-time below).
+const eve = (i: number, f: number, c: number) => [1, 2].includes((i * 7 + f * 3 + c * 5) % 4);
 
 function building(s: Spec, i: number) {
   const { x, w, h } = s;
@@ -84,7 +88,7 @@ function building(s: Spec, i: number) {
   }
 
   // windows on the front face
-  const wins: { pts: string; lit: boolean }[] = [];
+  const wins: { pts: string; lit: boolean; eve: boolean }[] = [];
   const base = s.shop ? 2.6 : 0.9;
   const usable = h - base - 0.6;
   const fh = usable / s.floors;
@@ -95,7 +99,7 @@ function building(s: Spec, i: number) {
       const wx1 = x + (c + 1) * cw - cw * 0.25;
       const z0 = base + f * fh + fh * 0.18;
       const z1 = base + (f + 1) * fh - fh * 0.12;
-      wins.push({ pts: poly([[wx0, D, z0], [wx1, D, z0], [wx1, D, z1], [wx0, D, z1]]), lit: lit(i, f, c) });
+      wins.push({ pts: poly([[wx0, D, z0], [wx1, D, z0], [wx1, D, z1], [wx0, D, z1]]), lit: lit(i, f, c), eve: eve(i, f, c) });
     }
   }
   // door or shop window on the ground floor
@@ -136,8 +140,9 @@ const minX = Math.min(...xs) - pad, maxX = Math.max(...xs) + pad;
 const minY = Math.min(...ys) - 40, maxY = Math.max(...ys) + pad;
 const vb = `${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${(maxY - minY).toFixed(0)}`;
 ---
-<figure class:list={['iso-street relative', cls]} data-iso-street>
-  <svg viewBox={vb} class="h-auto w-full overflow-visible" role="group" aria-label={labels.title}>
+<figure class:list={['iso-street relative', cls]} data-iso-street data-time="dusk">
+  <div class="iso-sky pointer-events-none absolute inset-[-10%] -z-0" aria-hidden="true"></div>
+  <svg viewBox={vb} class="relative z-10 h-auto w-full overflow-visible" role="group" aria-label={labels.title}>
     <polygon points={ground} fill="#DCD6C8" />
     <polygon points={curb} fill="#BDB5A3" />
     <polygon points={road} fill="#5E6B66" />
@@ -156,10 +161,10 @@ const vb = `${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${
           <g class="bldg-body">
             {b.parts.map((p) => <polygon points={p.pts} fill={p.fill} />)}
             {b.ground.map((g) => <polygon points={g} class="win" fill="#F2C27A" />)}
-            {b.wins.map((w) => <polygon points={w.pts} class:list={['win', w.lit && 'win-lit']} />)}
+            {b.wins.map((w) => <polygon points={w.pts} class:list={['win', w.lit && 'win-lit', w.eve && 'win-eve']} />)}
             <polygon points={b.door} fill="#1F3D36" />
             <circle class="beacon-glow" cx={b.beacon.cx} cy={b.beacon.cy} r="16" />
-            <circle class="beacon" cx={b.beacon.cx} cy={b.beacon.cy} r="5.5" />
+            <rect class="beacon" x={b.beacon.cx - 4.6} y={b.beacon.cy - 4.6} width="9.2" height="9.2" transform={`rotate(45 ${b.beacon.cx} ${b.beacon.cy})`} />
           </g>
         </g>
       );
@@ -175,6 +180,7 @@ const vb = `${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${
   <figcaption class="pointer-events-none mt-3 flex min-h-12 items-center justify-center gap-2.5 text-center text-[0.95rem] font-medium text-papier/90" aria-live="polite">
     <span class="beacon-dot"></span><span data-iso-caption data-default={labels.hint}>{labels.hint}</span>
   </figcaption>
+  <p class="mt-1 text-center text-sm text-papier/60" data-iso-clock hidden>{labels.now} <time data-iso-time></time></p>
 </figure>
 
 <style>
@@ -182,6 +188,15 @@ const vb = `${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${
   .bldg-body { transition: transform 0.35s var(--ease-out-soft); }
   .win { fill: #1a2b27; transition: fill 0.3s ease; }
   .win-lit { fill: #f2c27a; }
+  /* Time of day in the Netherlands (set by the script): day, dusk or night. */
+  .iso-sky { transition: background 1.2s ease; background: radial-gradient(closest-side at 70% 30%, rgb(224 112 63 / 0.22), transparent 70%); }
+  [data-time='day'] .iso-sky { background: radial-gradient(closest-side at 75% 15%, rgb(242 194 122 / 0.28), transparent 70%); }
+  [data-time='night'] .iso-sky { background: radial-gradient(closest-side at 50% 40%, rgb(242 163 94 / 0.12), transparent 75%); }
+  [data-time='day'] .win, [data-time='day'] .win-lit { fill: #6f8f98; }
+  [data-time='night'] .win-eve { fill: #f2c27a; }
+  [data-time='night'] .beacon-glow { opacity: 0.35; animation: hb-pulse 3.2s ease-in-out infinite; }
+  [data-time='night'] .beacon { fill: #ffb070; }
+  @keyframes hb-pulse { 50% { opacity: 0.08; } }
   .beacon { fill: #c2562f; transition: fill 0.3s ease; }
   .beacon-glow { fill: #f2a35e; opacity: 0; transition: opacity 0.35s ease; }
   .bldg:is(:hover, :focus-visible, [aria-pressed='true']) .bldg-body { transform: translateY(-9px); }
@@ -195,7 +210,14 @@ const vb = `${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${
 </style>
 
 <script>
+  // Light the street according to the current time in the Netherlands.
+  const hour = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Europe/Amsterdam' }).format(new Date()));
+  const time = hour >= 8 && hour < 17 ? 'day' : hour >= 17 && hour < 21 ? 'dusk' : 'night';
+  const clock = new Intl.DateTimeFormat(document.documentElement.lang === 'nl' ? 'nl-NL' : 'en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' }).format(new Date());
   for (const fig of document.querySelectorAll<HTMLElement>('[data-iso-street]')) {
+    fig.dataset.time = time;
+    const c = fig.querySelector<HTMLElement>('[data-iso-clock]');
+    if (c) { c.querySelector('time')!.textContent = clock; c.hidden = false; }
     const caption = fig.querySelector<HTMLElement>('[data-iso-caption]')!;
     const bldgs = [...fig.querySelectorAll<SVGGElement>('.bldg')];
     const say = (el: Element | null) => (caption.textContent = el?.getAttribute('data-label') ?? caption.dataset.default!);

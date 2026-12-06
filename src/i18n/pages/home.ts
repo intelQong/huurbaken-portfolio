@@ -8,6 +8,32 @@ const nl = {
     h1: 'Verkoop uw verhuurde woning. Uw huurders blijven gewoon wonen.',
     sub: 'Huurbaken koopt verhuurde woningen, appartementengebouwen en hele portefeuilles rechtstreeks van eigenaren. Zonder bezichtigingen, zonder makelaar, en met een vaste afspraak over de datum.',
   },
+  paths: {
+    h2: 'Twee manieren om een verhuurd pand te verkopen',
+    scale: 'weken',
+    market: {
+      name: 'Op de vrije markt',
+      total: '7 maanden of langer',
+      steps: [
+        { t: 'Wachten tot de huurder vertrekt', w: 8, unknown: true, d: 'onbekend, vaak jaren' },
+        { t: 'Opknappen en makelaar kiezen', w: 6, d: '4 tot 8 weken' },
+        { t: 'Bezichtigingen', w: 6, d: '4 tot 8 weken' },
+        { t: 'Onderhandelen en financiering', w: 3, d: '2 tot 4 weken' },
+        { t: 'Notaris', w: 6, d: '4 tot 8 weken' },
+      ],
+      notes: ['1 tot 2% makelaarscourtage', 'Huurinkomsten vallen weg tijdens leegstand'],
+    },
+    us: {
+      name: 'Aan Huurbaken',
+      total: '6 weken',
+      steps: [
+        { t: 'Aanvraag en gesprek', w: 0.6, d: 'dag 1 tot 3' },
+        { t: 'Schriftelijk bod', w: 1, d: 'binnen 5 werkdagen' },
+        { t: 'Notaris op uw datum', w: 4.4, d: 'vanaf week 2' },
+      ],
+      notes: ['Geen kosten', 'Huurders blijven wonen'],
+    },
+  },
   context: {
     h2: 'De regels veranderden. Uw huurders hoeven daar niets van te merken.',
     p: [
@@ -88,6 +114,32 @@ const en: HomeStrings = {
   hero: {
     h1: 'Sell your rented home. Your tenants simply stay.',
     sub: 'Huurbaken buys rented homes, apartment buildings and whole portfolios directly from their owners. No viewings, no agent, and a completion date you agree with us.',
+  },
+  paths: {
+    h2: 'Two ways to sell a rented property',
+    scale: 'weeks',
+    market: {
+      name: 'On the open market',
+      total: '7 months or more',
+      steps: [
+        { t: 'Waiting for the tenant to leave', w: 8, unknown: true, d: 'unknown, often years' },
+        { t: 'Renovating and choosing an agent', w: 6, d: '4 to 8 weeks' },
+        { t: 'Viewings', w: 6, d: '4 to 8 weeks' },
+        { t: 'Negotiation and financing', w: 3, d: '2 to 4 weeks' },
+        { t: 'Notary', w: 6, d: '4 to 8 weeks' },
+      ],
+      notes: ['1 to 2% agent commission', 'No rental income while vacant'],
+    },
+    us: {
+      name: 'To Huurbaken',
+      total: '6 weeks',
+      steps: [
+        { t: 'Request and call', w: 0.6, d: 'days 1 to 3' },
+        { t: 'Written offer', w: 1, d: 'within 5 working days' },
+        { t: 'Notary on your date', w: 4.4, d: 'from week 2' },
+      ],
+      notes: ['No costs', 'Tenants stay'],
+    },
   },
   context: {
     h2: 'The rules changed. Your tenants don’t have to notice.',

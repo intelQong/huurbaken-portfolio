@@ -1,0 +1,73 @@
+---
+// Open market vs Huurbaken, on one shared week scale. The bars are decorative;
+// the ordered lists carry the same information for screen readers and phones.
+import { home } from '../i18n/pages/home';
+import type { Locale } from '../i18n/routes';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = home[locale].paths;
+type Step = { t: string; w: number; d: string; unknown?: boolean };
+const total = (steps: readonly Step[]) => steps.reduce((a, b) => a + b.w, 0);
+const max = total(s.market.steps as readonly Step[]);
+const ticks = [0, 5, 10, 15, 20, 25];
+const lanes = [
+  { key: 'market', lane: s.market, tone: 'market' },
+  { key: 'us', lane: s.us, tone: 'us' },
+] as const;
+---
+<section class="section-hb" data-two-paths>
+  <div class="container-hb flex flex-col gap-12">
+    <h2 class="max-w-[22ch] text-[length:var(--text-h2)]">{s.h2}</h2>
+    <div class="flex flex-col gap-10">
+      {lanes.map(({ lane, tone }) => (
+        <div class="grid gap-4 lg:grid-cols-[14rem_1fr] lg:gap-8" data-reveal>
+          <div class="flex flex-col gap-1">
+            <h3 class:list={['text-[length:var(--text-h3)]', tone === 'us' ? 'text-polder' : 'text-mist']}>{lane.name}</h3>
+            <p class:list={['font-display text-3xl font-semibold', tone === 'us' ? 'text-baksteen' : 'text-inkt/70']}>{lane.total}</p>
+          </div>
+          <div class="flex flex-col gap-4">
+            <div class="flex h-12 w-full gap-1" aria-hidden="true">
+              {(lane.steps as readonly Step[]).map((st, i) => (
+                <span
+                  class:list={[
+                    'path-seg flex h-full min-w-1.5 items-center overflow-hidden rounded-md px-2.5 text-xs font-semibold whitespace-nowrap',
+                    tone === 'us' ? (i === lane.steps.length - 1 ? 'bg-polder text-papier' : 'bg-baksteen text-white') : 'bg-zand text-inkt/80',
+                    st.unknown && 'path-unknown',
+                  ]}
+                  style={`width:${((st.w / max) * 100).toFixed(2)}%`}
+                >{st.w >= 2 && <span class="hidden truncate md:inline">{st.t}</span>}</span>
+              ))}
+            </div>
+            <ol class="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 xl:grid-cols-3">
+              {(lane.steps as readonly Step[]).map((st, i) => (
+                <li class="flex gap-2"><span class="font-semibold text-inkt">{i + 1}. {st.t}</span><span class="text-mist">{st.d}</span></li>
+              ))}
+            </ol>
+            <ul class="flex flex-wrap gap-2">
+              {lane.notes.map((n) => (
+                <li class:list={['rounded-full px-3 py-1 text-sm font-medium', tone === 'us' ? 'bg-polder/10 text-polder' : 'bg-zand/60 text-inkt/75']}>{n}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+      <div class="hidden lg:grid lg:grid-cols-[14rem_1fr] lg:gap-8" aria-hidden="true">
+        <span></span>
+        <div class="relative h-5 border-t border-zand text-xs text-mist">
+          {ticks.map((tk) => <span class="absolute top-1 -translate-x-1/2" style={`left:${((tk / max) * 100).toFixed(2)}%`}>{tk}</span>)}
+          <span class="absolute top-1 right-0">{s.scale}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .path-unknown {
+    background: repeating-linear-gradient(-45deg, var(--color-zand) 0 8px, transparent 8px 14px);
+    mask-image: linear-gradient(to right, transparent, #000 45%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .js [data-two-paths] [data-reveal] .path-seg { transform-origin: left; transform: scaleX(0); transition: transform 0.9s var(--ease-out-soft); }
+    .js [data-two-paths] [data-reveal].is-visible .path-seg { transform: none; }
+  }
+</style>

@@ -20,6 +20,7 @@ test.describe('without JavaScript', () => {
   test('the form still submits as one long form', async ({ page }) => {
     await page.goto('/nl/verkopen');
     await fillLead(page, NL, { js: false });
+    await page.waitForTimeout(1600); // the no-JS anti-bot stamp rejects forms filled in under 1.5 s
     await page.getByRole('button', { name: NL.submit }).click();
     await expect(page).toHaveURL(/\/nl\/bedankt\/\?ref=HB-/);
   });

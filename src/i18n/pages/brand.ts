@@ -27,7 +27,7 @@ const nl = {
   intro: 'Huurbaken betekent letterlijk een baken voor huur: een vast punt voor eigenaren die hun verhuurde pand willen verkopen. Het merk is rustig, Nederlands en betrouwbaar. Eén warm licht op een donkergroene gevel.',
   logo: {
     h2: 'Logo',
-    concept: 'Het beeldmerk is een eenvoudige woning met een zadeldak. Het raam en de deur vormen samen een H. Boven de nok staat het baken: een stip in baksteenrood.',
+    concept: 'Twee Nederlandse geveltjes, verbonden tot een H. Ertussen staat een baken, zoals de houten zeebakens langs de Waddenkust: een mast met een verlicht ruitvormig topteken in baksteenrood. Het herkenningspunt dat eigenaren veilig de haven in leidt.',
     variants: 'Logovarianten',
     download: 'Download SVG',
     names: {
@@ -40,7 +40,7 @@ const nl = {
     } as Record<string, string>,
     favicons: 'Favicons: favicon.ico (16, 32, 48 px), favicon.svg, apple-touch-icon.png (180 px), icon-192.png, icon-512.png.',
   },
-  space: { h2: 'Vrije ruimte en minimale grootte', clear: 'Houd rondom het logo minimaal twee keer de diameter van de bakenstip vrij.', min: 'Minimale breedte van het horizontale logo: 120 px op scherm, 30 mm in druk. Het losse beeldmerk werkt vanaf 16 px.' },
+  space: { h2: 'Vrije ruimte en minimale grootte', clear: 'Houd rondom het logo minimaal de breedte van het ruitvormige topteken vrij, twee keer.', min: 'Minimale breedte van het horizontale logo: 120 px op scherm, 30 mm in druk. Het losse beeldmerk werkt vanaf 16 px.' },
   donts: {
     h2: 'Niet doen',
     items: ['Niet van kleur veranderen', 'Niet uitrekken of vervormen', 'Geen schaduwen of effecten', 'Niet op een drukke foto', 'Niet draaien', 'Niet als omtrek gebruiken'],
@@ -73,7 +73,7 @@ const en: BrandStrings = {
   intro: 'Huurbaken literally means a beacon for rent: a fixed point for owners who want to sell their rented property. The brand is calm, Dutch and dependable. One warm light on a dark green gable.',
   logo: {
     h2: 'Logo',
-    concept: 'The mark is a simple house with a pitched roof. Its window and door together form an H. Above the ridge sits the beacon: a dot in brick red.',
+    concept: 'Two Dutch gables joined into an H. Between them stands a baken, like the wooden sea beacons along the Wadden coast: a mast with a lit diamond topmark in brick red. The landmark that guides owners safely into harbour.',
     variants: 'Logo variants',
     download: 'Download SVG',
     names: {
@@ -86,7 +86,7 @@ const en: BrandStrings = {
     },
     favicons: 'Favicons: favicon.ico (16, 32, 48 px), favicon.svg, apple-touch-icon.png (180 px), icon-192.png, icon-512.png.',
   },
-  space: { h2: 'Clear space and minimum size', clear: 'Keep at least twice the diameter of the beacon dot free around the logo.', min: 'Minimum width of the horizontal logo: 120 px on screen, 30 mm in print. The mark on its own works from 16 px.' },
+  space: { h2: 'Clear space and minimum size', clear: 'Keep at least twice the width of the diamond topmark free around the logo.', min: 'Minimum width of the horizontal logo: 120 px on screen, 30 mm in print. The mark on its own works from 16 px.' },
   donts: {
     h2: 'Don’t',
     items: ['Don’t recolour it', 'Don’t stretch or distort it', 'No shadows or effects', 'Not on a busy photo', 'Don’t rotate it', 'Don’t use it as an outline'],

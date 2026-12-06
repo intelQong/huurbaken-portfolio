@@ -66,7 +66,7 @@
   .btn-primary { @apply bg-baksteen-600 text-white hover:bg-[#8f3b19]; }
   .btn-secondary { @apply text-polder ring-[1.5px] ring-polder ring-inset hover:bg-polder hover:text-papier; }
   .btn-light { @apply bg-papier text-polder hover:bg-white; }
-  .beacon-dot { @apply inline-block size-2.5 shrink-0 rounded-full bg-baksteen; }
+  .beacon-dot { @apply inline-block size-2.5 shrink-0 rotate-45 rounded-[1px] bg-baksteen; }
 }
 
 /* Reveal on scroll: only when JS is on (html.js) and motion is allowed. */

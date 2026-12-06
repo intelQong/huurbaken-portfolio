@@ -5,7 +5,8 @@ import type { Locale } from '../../i18n/routes';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const s = brand[locale];
-const MARK = 'M16 8 L28 16 V29 H19 V23 H13 V29 H4 V16 Z M13 14 H19 V19.5 H13 Z';
+const MARK = 'M4 30 V13 L7.5 9.5 L11 13 V19 H21 V13 L24.5 9.5 L28 13 V30 H21 V23.5 H11 V30 Z';
+const DIAMOND = 'M16 1 L19.4 4.4 L16 7.8 L12.6 4.4 Z';
 const darkText = (hex: string) => ['#E7DCC8', '#F3F4EF'].includes(hex);
 const scale = [
   { name: 'Display', size: '64 / 1.05', cls: 'font-display text-[3rem] sm:text-[4rem] leading-[1.05] font-semibold' },
@@ -86,8 +87,9 @@ const donts = [
           <li class="flex flex-col gap-3">
             <div class:list={['relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl ring-1 ring-zand', d.busy ? 'bg-[conic-gradient(from_45deg,#c2562f,#e7dcc8,#2c5449,#f2c27a,#c2562f)]' : 'bg-white']}>
               <svg viewBox="0 0 32 32" class="size-20" style={d.style} aria-hidden="true">
-                <path d={MARK} fill-rule="evenodd" fill={d.body} stroke={d.outline ? '#1F3D36' : 'none'} stroke-width={d.outline ? 1 : 0} />
-                <circle cx="16" cy="4" r="2.4" fill={d.beacon} stroke={d.outline ? '#C2562F' : 'none'} stroke-width={d.outline ? 1 : 0} />
+                <path d={MARK} fill={d.body} stroke={d.outline ? '#1F3D36' : 'none'} stroke-width={d.outline ? 1 : 0} />
+                <rect x="14.8" y="8" width="2.4" height="11.5" fill={d.body} stroke={d.outline ? '#1F3D36' : 'none'} stroke-width={d.outline ? 1 : 0} />
+                <path d={DIAMOND} fill={d.beacon} stroke={d.outline ? '#C2562F' : 'none'} stroke-width={d.outline ? 1 : 0} />
               </svg>
               <svg viewBox="0 0 24 24" class="absolute top-2 right-2 size-6 text-baksteen-600" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </div>

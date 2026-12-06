@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import MiniForm from '../MiniForm.astro';
 import IsoStreet from '../IsoStreet.astro';
+import TwoPaths from '../TwoPaths.astro';
 import { home } from '../../i18n/pages/home';
 import { t } from '../../i18n/ui';
 import { path, type Locale } from '../../i18n/routes';
@@ -29,8 +30,10 @@ const tel = `tel:${u.phone.replace(/\s/g, '')}`;
     </div>
   </section>
 
+  <TwoPaths locale={locale} />
+
   <!-- Context: why owners are selling now, said honestly -->
-  <section class="section-hb">
+  <section class="section-hb bg-zand-50">
     <div class="container-hb grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
       <div class="flex flex-col gap-6" data-reveal>
         <h2 class="max-w-[20ch] text-[length:var(--text-h2)]">{s.context.h2}</h2>
@@ -44,7 +47,7 @@ const tel = `tel:${u.phone.replace(/\s/g, '')}`;
   </section>
 
   <!-- How it works: a real sequence, so numbered -->
-  <section class="section-hb bg-zand-50">
+  <section class="section-hb">
     <div class="container-hb flex flex-col gap-12">
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <h2 class="text-[length:var(--text-h2)]">{s.how.h2}</h2>
