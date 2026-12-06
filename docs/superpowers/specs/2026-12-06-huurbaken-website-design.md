@@ -1,6 +1,6 @@
 # Huurbaken website — design
 
-Date: 2026-12-06 · Status: draft for approval
+Date: 2026-12-06 · Status: approved by user 2026-12-06
 
 ## 1. Intent
 
@@ -42,7 +42,7 @@ This is a 24-hour build challenge for the role of Senior Web Developer (AI-Nativ
 
 ## 3. Constraints
 
-- 24 hours from receipt of the brief. Target: live in about 16 hours, which leaves a buffer for polish and the submission email.
+- 24 hours from receipt of the brief. The brief arrived at about 04:00 on 2026-12-06 Bangladesh time (UTC+6), so the **hard deadline is 2026-12-07 04:00 BST (2026-12-06 22:00 UTC)**. The submission email is to be sent by about 02:30 BST. Target: live early, which leaves a buffer for polish and the submission email.
 - Solo work. AI tools and open-source libraries are allowed, as are free stock photos (Unsplash or Pexels, with licences noted in the README).
 - Free-tier hosting only.
 - All content is test data. Testimonials, figures and the company address are fictional, and the footer says so.
@@ -62,6 +62,25 @@ The brief calls Huurbaken German, but the name is Dutch (*huur* = rent, *baken* 
 | C. Plain HTML/CSS/JS | Fastest to start, but every page is duplicated per language and it reads as junior for a senior role. | Rejected |
 
 ## 6. Brand identity (designer's call)
+
+### Research notes (2026-12-06)
+- **Category colours:** green appears in about 26% of real-estate logo briefs, and red in about 29% of real-estate leaders' logos ([99designs](https://99designs.com/logo-design/business-of-color/real-estate)). Blue is the default "trust" colour and is therefore a commodity look ([Luxury Presence](https://www.luxurypresence.com/blogs/real-estate-brand-colors/)). Dark palettes signal sophistication. → **Deep green plus brick red** pairs two proven category signals in a combination no blue-heavy competitor owns. Brick also reads as specifically Dutch (baksteen row houses).
+- **Market context for the copy (NL):** private landlords have been selling rented homes after the 2024 rent rules (Wet betaalbare huur) and tax changes. Investors sold about 65,000 rentals in 2025 ([NOS](https://nos.nl/l/2604048), [NOS](https://nos.nl/l/2533843), [Hypotheker](https://www.hypotheker.nl/actueel/nieuwsberichten/2025/steeds-meer-huurwoningen-worden-verkocht/)). A tenancy continues after a sale, and tenant-occupied homes sell below vacant value. → The copy addresses the real situation, "rules changed, you want out without evicting anyone", and is **honest** that the offer reflects the property's rented state (no "top price" claims).
+- **Guideline structure** (standard practice: [Frontify](https://www.frontify.com/en/guide/logo-usage-guidelines), [Vistaprint](https://www.vistaprint.com/hub/logo-usage-guidelines)): logo variants, clear space, minimum size, colour values, typography rules, misuse examples, imagery and voice.
+
+### Brand guidelines deliverable
+- `BRAND.md` in the repo, plus a public **`/nl/merk` and `/en/brand`** page linked from the footer. Both cover:
+  1. Concept and story.
+  2. Logo variants (primary horizontal, stacked, mark only, light-on-dark) with download links.
+  3. **Clear space** equal to the height of the beacon dot × 2 on all sides.
+  4. **Minimum size:** horizontal logo 120px / 30mm wide, mark 16px.
+  5. Six "don'ts": no recolouring, no stretching, no effects, no busy photo backgrounds, no rotating, no outlining.
+  6. Colour swatches with HEX, RGB and the contrast-safe text pairs.
+  7. Typography: font names, weights and a type scale (display 72/56/40/32, body 18/16/14, line-heights).
+  8. Imagery rules: real Dutch streets, warm natural light, people only as residents in context, no handshake stock.
+  9. Voice: direct, warm, formal "u" in Dutch, and no hype or price promises.
+- This answers the brief's "drop the logo files, colour codes and font names" requirement with a link reviewers can open.
+
 
 **Concept, "the beacon on the gable":** a Dutch gable roofline whose apex carries a small warm "light". Huurbaken is the steady signal that a landlord can sell without disruption.
 
@@ -155,9 +174,9 @@ The site is built **mobile-first**. Base styles target phones, and layout is add
 - **Motion:** subtle reveal on scroll, using CSS and `IntersectionObserver` with no animation library, and full respect for `prefers-reduced-motion`.
 - **Trust elements:** key figures (fictional, for example "€140m acquired · 1,100+ homes · offer within 5 working days"), testimonials, a "tenants keep their contract" guarantee and a FAQ.
 
-## 9b. Interactive graphics (proposed, awaiting the user's choice)
+## 9b. Interactive graphics (user chose: A + timeline)
 
-- **Recommended: A + timeline.** An interactive isometric SVG Dutch street in the hero (row houses, canal house, 1930s block, apartment building). On hover or tap a building lifts, its gable beacon lights up and a label appears (for example "Apartment building · 12 units · tenants stay"). Clicking it prefills the form's property type. It adds about 20 KB, keeps Lighthouse at 95+, works on touch and with the keyboard, and respects reduced motion.
+- **Chosen: A + timeline.** An interactive isometric SVG Dutch street in the hero (row houses, canal house, 1930s block, apartment building). On hover or tap a building lifts, its gable beacon lights up and a label appears (for example "Apartment building · 12 units · tenants stay"). Clicking it prefills the form's property type. It adds about 20 KB, keeps Lighthouse at 95+, works on touch and with the keyboard, and respects reduced motion.
 - **Plus:** a scroll-drawn "How it works" timeline built with SVG stroke animation.
 - **Alternative B:** a real 3D Three.js low-poly canal-house row, lazy-loaded with a poster fallback. It adds 150–250 KB and 3–5 hours of work. If chosen, it becomes a stretch goal after §11c step 5.
 - **Alternative C:** an interactive "indicative offer" range calculator, clearly labelled as illustrative.
