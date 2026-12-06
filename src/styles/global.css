@@ -44,6 +44,9 @@
     letter-spacing: -0.015em;
     font-variation-settings: 'opsz' 96, 'SOFT' 30;
     text-wrap: balance;
+    /* Dutch compounds (Appartementengebouwen, Privacyverklaring) must break on small screens. */
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
   p { text-wrap: pretty; }
   :focus-visible {

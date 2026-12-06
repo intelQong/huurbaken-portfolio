@@ -141,7 +141,7 @@ const minY = Math.min(...ys) - 40, maxY = Math.max(...ys) + pad;
 const vb = `${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${(maxY - minY).toFixed(0)}`;
 ---
 <figure class:list={['iso-street relative', cls]} data-iso-street data-time="dusk">
-  <div class="iso-sky pointer-events-none absolute inset-[-10%] -z-0" aria-hidden="true"></div>
+  <div class="iso-sky pointer-events-none absolute inset-0 -z-0" aria-hidden="true"></div>
   <svg viewBox={vb} class="relative z-10 h-auto w-full overflow-visible" role="group" aria-label={labels.title}>
     <polygon points={ground} fill="#DCD6C8" />
     <polygon points={curb} fill="#BDB5A3" />

@@ -68,7 +68,7 @@ const nl = {
     items: [
       { t: 'Eengezinswoningen', d: 'Rijtjeshuizen, hoekwoningen en twee-onder-een-kap, verhuurd in de sociale, midden- of vrije sector.' },
       { t: 'Appartementen', d: 'Losse appartementen in een VvE of hele portiekflats, ook met erfpacht.' },
-      { t: 'Appartementengebouwen', d: 'Complete complexen, ook als een deel van de woningen leegstaat.' },
+      { t: 'Appartementen\u00adgebouwen', d: 'Complete complexen, ook als een deel van de woningen leegstaat.' },
       { t: 'Wonen en winkel', d: 'Panden met een winkel of horeca beneden en woningen erboven.' },
       { t: 'Portefeuilles', d: 'Meerdere panden tegelijk, met één bod en één overdracht.' },
     ],

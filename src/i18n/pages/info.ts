@@ -10,7 +10,7 @@ const nl = {
     types: [
       { t: 'Eengezinswoningen', range: 'Vanaf 1 woning', d: 'Rijtjeshuizen, hoekwoningen, twee-onder-een-kap en vrijstaande woningen. Ook als de huurder er al tientallen jaren woont.' },
       { t: 'Appartementen', range: 'Losse appartementen of hele flats', d: 'Appartementen in een VvE, portiekflats en galerijflats. Erfpacht is geen probleem; we rekenen de canon mee in ons bod.' },
-      { t: 'Appartementengebouwen', range: '5 tot 200 eenheden', d: 'Complete complexen, ook met leegstand, achterstallig onderhoud of een lopende splitsing.' },
+      { t: 'Appartementen\u00adgebouwen', range: '5 tot 200 eenheden', d: 'Complete complexen, ook met leegstand, achterstallig onderhoud of een lopende splitsing.' },
       { t: 'Wonen boven winkel', range: 'Gemengd vastgoed', d: 'Panden met een winkel, kantoor of horeca op de begane grond en woningen erboven. We nemen ook de commerciële huurder over.' },
       { t: 'Portefeuilles', range: 'Tot honderden adressen', d: 'Meerdere panden verspreid over het land, in één transactie. Eén bod, één due diligence en één overdracht.' },
     ],
@@ -60,7 +60,7 @@ const nl = {
   privacy: {
     title: 'Privacy',
     description: 'Hoe Huurbaken omgaat met de gegevens die u via het aanvraagformulier invult.',
-    h1: 'Privacyverklaring',
+    h1: 'Privacy\u00adverklaring',
     updated: 'Laatst bijgewerkt: 6 december 2026',
     sections: [
       { h: 'Wie zijn wij', p: 'Huurbaken B.V., Oudegracht 120, 3511 AW Utrecht, is verantwoordelijk voor de verwerking van uw persoonsgegevens. Huurbaken is een fictief bedrijf; dit is een voorbeeldverklaring voor een ontwerpopdracht.' },

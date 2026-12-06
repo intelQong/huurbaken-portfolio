@@ -20,7 +20,7 @@ const lanes = [
     <h2 class="max-w-[22ch] text-[length:var(--text-h2)]">{s.h2}</h2>
     <div class="flex flex-col gap-10">
       {lanes.map(({ lane, tone }) => (
-        <div class="grid gap-4 lg:grid-cols-[14rem_1fr] lg:gap-8" data-reveal>
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8" data-reveal>
           <div class="flex flex-col gap-1">
             <h3 class:list={['text-[length:var(--text-h3)]', tone === 'us' ? 'text-polder' : 'text-mist']}>{lane.name}</h3>
             <p class:list={['font-display text-3xl font-semibold', tone === 'us' ? 'text-baksteen' : 'text-inkt/70']}>{lane.total}</p>

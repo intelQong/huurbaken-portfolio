@@ -10,7 +10,7 @@ const s = t(locale);
 const items = (['how', 'buy', 'about', 'faq', 'contact'] as const).map((k) => ({ key: k, href: path(k, locale), label: s.nav[k] }));
 ---
 <header class="sticky top-0 z-40 border-b border-zand/70 bg-papier/90 backdrop-blur-md supports-[backdrop-filter]:bg-papier/75">
-  <div class="container-hb flex h-[4.5rem] items-center justify-between gap-4">
+  <div class="container-hb flex h-[4.5rem] items-center justify-between gap-2 sm:gap-4">
     <a href={path('home', locale)} class="-ml-1 rounded-lg p-1" aria-label={`Huurbaken – ${locale === 'nl' ? 'home' : 'home'}`}>
       <Logo />
     </a>
