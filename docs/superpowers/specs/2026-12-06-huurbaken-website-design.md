@@ -172,7 +172,7 @@ The site is built **mobile-first**. Base styles target phones, and layout is add
 ## 11b. Accounts and deploy
 
 - GitHub: the repo `intelQong/huurbaken-portfolio` already exists, `gh` is authenticated and the repo is to be made **public** for the submission.
-- Cloudflare: `wrangler` is logged in. Pages, D1 and Turnstile are created via `wrangler` and the API. Deploy runs with `wrangler pages deploy` from a GitHub Actions workflow on pushes to `main` (builder's call; no dashboard Git link is needed). The project name is `huurbaken`, with a fallback such as `huurbaken-nl` if it is taken.
+- Cloudflare (user's decision): the site is hosted on the **Cloudflare Pages free tier**, with the **GitHub repo connected** so every push to `main` deploys automatically and PRs get preview URLs. Mechanism: Cloudflare's native Pages Git integration. The Pages project is created once in the dashboard via Workers & Pages → Create → Pages → Connect to Git, which needs the user's one-time GitHub authorization. The build command is `npm run build` and the output directory is `dist`. `wrangler` (already logged in) creates the D1 database and the Turnstile widget and sets the secrets. Bindings are declared in `wrangler.toml` (`pages_build_output_dir`, `d1_databases`), so the Git builds pick them up. Note: a Pages project created by direct upload cannot be switched to Git later, so the project must not be created with `wrangler pages deploy` first. The project name is `huurbaken`, with a fallback such as `huurbaken-nl`.
 
 ## 11c. Priority and cut order
 
