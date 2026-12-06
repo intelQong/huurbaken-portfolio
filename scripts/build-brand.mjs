@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import opentype from 'opentype.js';
 import sharp from 'sharp';
 
+const META = '<metadata>Huurbaken logo and brand identity © 2026 intelQong (github.com/intelQong). All rights reserved. hb-88fbf6888a-intelqong</metadata>';
 const C = { polder: '#1F3D36', baksteen: '#C2562F', beaconLight: '#E0703F', papier: '#F3F4EF' };
 
 // The mark on a 32-unit grid: two gabled canal houses joined into an H, with a Dutch
@@ -43,7 +44,7 @@ function horizontal(body, beacon) {
   const baseline = 30 * markScale;
   const w = markW + gap + wordW;
   const h = Math.max(32 * markScale, baseline + bb.y2);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="Huurbaken"><title>Huurbaken</title>${mark(body, beacon, 0, 0, markScale)}${wordPath(body, markW + gap, baseline)}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="Huurbaken"><title>Huurbaken</title>${META}${mark(body, beacon, 0, 0, markScale)}${wordPath(body, markW + gap, baseline)}</svg>\n`;
 }
 
 function stacked(body, beacon) {
@@ -54,15 +55,15 @@ function stacked(body, beacon) {
   const markX = (w - markW) / 2;
   const baseline = 30 * markScale + gap + capH;
   const h = baseline + bb.y2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="Huurbaken"><title>Huurbaken</title>${mark(body, beacon, markX, 0, markScale)}${wordPath(body, (w - wordW) / 2, baseline)}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="Huurbaken"><title>Huurbaken</title>${META}${mark(body, beacon, markX, 0, markScale)}${wordPath(body, (w - wordW) / 2, baseline)}</svg>\n`;
 }
 
 const markSvg = (body, beacon) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Huurbaken"><title>Huurbaken</title>${mark(body, beacon)}</svg>\n`;
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Huurbaken"><title>Huurbaken</title>${META}${mark(body, beacon)}</svg>\n`;
 
 // App icon / favicon: papier mark on a polder rounded square (readable on light and dark tabs).
 const iconSvg = (radius = 7) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="${radius}" fill="${C.polder}"/>${mark(C.papier, C.beaconLight, 3.2, 3.4, 0.8)}</svg>\n`;
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${META}<rect width="32" height="32" rx="${radius}" fill="${C.polder}"/>${mark(C.papier, C.beaconLight, 3.2, 3.4, 0.8)}</svg>\n`;
 
 mkdirSync('public/brand', { recursive: true });
 const files = {
@@ -76,7 +77,7 @@ const files = {
 };
 for (const [f, s] of Object.entries(files)) writeFileSync(f, s);
 
-const png = (svg, size) => sharp(Buffer.from(svg), { density: 72 * (size / 32) * 2 }).resize(size, size).png().toBuffer();
+const png = (svg, size) => sharp(Buffer.from(svg), { density: 72 * (size / 32) * 2 }).resize(size, size).withMetadata({ exif: { IFD0: { Copyright: '© 2026 intelQong. All rights reserved.', Artist: 'intelQong' } } }).png().toBuffer();
 // Full-bleed square for Apple (iOS rounds corners itself) and maskable icons.
 const square = iconSvg(0);
 writeFileSync('public/apple-touch-icon.png', await png(square, 180));

@@ -1,18 +1,28 @@
-Copyright (c) 2026 intelQong. All rights reserved.
+Copyright (c) 2026 intelQong (https://github.com/intelQong). All rights reserved.
 
-This repository and everything in it (source code, design, brand identity,
-logo, illustrations, copy and documentation) is proprietary.
+This repository and everything in it, including the source code, visual design,
+brand identity (the Huurbaken name treatment, logo, beacon mark and colour
+system), illustrations, copy and documentation, is the proprietary work of
+intelQong.
 
-Permission is granted only to the Marstark hiring team to view and run this
-work for the sole purpose of evaluating the author's job application.
+The repository is public only so it can be viewed. Viewing and forking on
+GitHub are permitted as required by the GitHub Terms of Service. Marstark's
+hiring team may also clone and run it, solely to evaluate the author's job
+application.
 
 No other rights are granted. Without prior written permission from the author
-you may not copy, modify, distribute, sublicense, publish, deploy, or use this
-work or any part of it, in whole or in part, for any other purpose, including
-commercial use or use in another product, website or client project.
+you may not copy, modify, distribute, sublicense, publish, deploy, sell, or use
+this work or any part of it for any other purpose. That includes commercial use,
+use in another product, website or client project, and use as training data
+for machine-learning models.
+
+Removing or altering the author's name, copyright notices or embedded
+authorship metadata from this work or from any copy of it is not permitted.
 
 Third-party components keep their own licences: open-source dependencies
 (see package.json), the Fraunces and Public Sans fonts (SIL Open Font
-License) and photographs credited in src/assets/photos/CREDITS.md.
+License) and the photographs credited in src/assets/photos/CREDITS.md.
 
 THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+Contact the author through https://github.com/intelQong for licensing.

@@ -22,6 +22,7 @@ const canonical = new URL(alt ? alt[locale] : Astro.url.pathname, site).href;
 const fullTitle = routeKey === 'home' ? title : `${title} · Huurbaken`;
 ---
 <!doctype html>
+<!-- Huurbaken website. Design, brand and code © 2026 intelQong (github.com/intelQong). All rights reserved. Build hb-88fbf6888a-intelqong -->
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
@@ -46,6 +47,9 @@ const fullTitle = routeKey === 'home' ? title : `${title} · Huurbaken`;
     <meta property="og:locale" content={locale === 'nl' ? 'nl_NL' : 'en_GB'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#1F3D36" />
+    <meta name="author" content="intelQong" />
+    <meta name="copyright" content="© 2026 intelQong. All rights reserved." />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Huurbaken', url: site.href, creator: { '@type': 'Person', name: 'intelQong', url: 'https://github.com/intelQong' }, copyrightHolder: { '@type': 'Person', name: 'intelQong' }, copyrightYear: 2026, identifier: 'hb-88fbf6888a-intelqong' })} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
